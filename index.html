@@ -1,348 +1,814 @@
 <!DOCTYPE html>
-<html lang="en">
- 
+<html lang="id" class="scroll-smooth">
+
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=0.8">
-    <meta name="keywords" content="">
-    <meta name="description" content="">
-    <meta content="web/img/thumbnail.jpg" property="og:image">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portal Website Resmi MTs-MA Ma'arif 1 Jombang - Lembaga Pendidikan di bawah Naungan PC LP Ma'arif NU Jombang">
+    <meta property="og:image" content="web/img/thumbnail.jpg">
+    <link rel="icon" href="web/img/icon.jpg" type="image/jpeg">
+    <title>MTs-MA Ma'arif 1 Jombang | Portal Resmi</title>
 
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Nunito:wght@600;700;800&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="web/settings/animate.min.css">
-    <link rel="stylesheet" href="web/settings/owl.carousel.min.css">
-    <link rel="stylesheet" href="web/settings/bootstrap.min.css">
-    <link rel="stylesheet" href="web/settings/style.css">
-	
-	<link rel="icon" href="web/img/icon.jpg">
-	<title>MTs-MA Ma'arif 1 Jombang</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        maarif: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            500: '#16a34a',
+                            600: '#008a36',
+                            700: '#00722D',
+                            800: '#005a23',
+                            900: '#004219',
+                        },
+                        gold: {
+                            400: '#facc15',
+                            500: '#eab308',
+                        }
+                    },
+                    animation: {
+                        'marquee': 'marquee 32s linear infinite',
+                        'fade-in': 'fadeIn 0.45s ease-out forwards',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Background utama dengan gradient lembut agar teks selalu jelas */
+        body {
+            background-color: #f8fafc;
+            background-image: linear-gradient(to bottom right, rgba(240, 253, 244, 0.88), rgba(248, 250, 252, 0.92));
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Pause animasi teks berjalan saat disentuh / hover */
+        .marquee-wrapper:hover .animate-marquee {
+            animation-play-state: paused;
+        }
+
+        /* Scrollbar halus untuk galeri geser */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Glassmorphism Header */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Safe area untuk perangkat iPhone di bottom bar */
+        .safe-bottom {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+    </style>
 </head>
 
-<body>
-    <div itemprop="image" itemscope="itemscope" itemtype="http://schema.org/ImageObject">
-        <meta content="web/img/thumbnail.jpg" itemprop="url"> 
-    </div>	
-	<div style="background-image:url('web/img/bg.jpg');background-size: cover;background-repeat: no-repeat;background-position: center;background-attachment: fixed;height: 100%;width: 100%;">
+<body class="font-sans text-slate-800 antialiased min-h-screen flex flex-col">
 
-    <!-- Spinner Start -->
-    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
-        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
-            <span class="sr-only">Loading...</span>
-        </div>
-    </div>
-    <!-- Spinner End -->
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="glass-nav sticky top-0 z-40 border-b border-emerald-900/10 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-18 py-3">
+                <!-- Brand / Logo -->
+                <button onclick="switchTab('portal')" class="flex items-center gap-3 text-left group focus:outline-none">
+                    <div class="p-0.5 bg-maarif-700 rounded shadow-md shadow-maarif-700/20 group-hover:scale-105 transition-transform">
+                        <img src="web/img/icon.jpg" alt="Logo Ma'arif"
+                             onerror="this.onerror=null;this.src='https://placehold.co/80x80/00722D/ffffff?text=NU';"
+                             class="h-9 object-cover">
+                    </div>
+                    <div>
+                        <span class="block text-[11px] font-bold tracking-widest text-maarif-700 uppercase">Portal Website</span>
+                        <h1 class="font-display font-extrabold text-sm sm:text-base text-slate-900 leading-tight">
+                            MTs-MA MA'ARIF 1 JOMBANG
+                        </h1>
+                    </div>
+                </button>
 
-	<!-- Navbar Start -->
-    <nav class="navbar navbar-expand-lg bg-white navbar-light shadow sticky-top p-0">
-        <a href="index.html" class="navbar-brand d-flex align-items-center px-4 px-lg-5">
-            <img class="img-fluid me-3 bg-primary p-1" src="web/img/icon.jpg" alt="" style="height: 40px; border-radius: 4px;">
-            <div>
-				<h5 class="m-0 text-primary">PORTAL WEBSITE</h5>
-				<h6 class="m-0 text-primary">MTs-MA MA'ARIF 1 JOMBANG</h6>
-			</div>
-        </a>
-        <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse me-3" id="navbarCollapse">
-            <div class="navbar-nav ms-auto p-4 p-lg-0 align-items-lg-center">
-				<a href="https://mts-maarif1jo.pages.dev" class="nav-item nav-link px-4 py-1 me-lg-3 mb-2 mb-lg-0 btn-hover-animate" style="text-transform: capitalize; background-color: #00722D; color: #ffffff !important; border: 1px solid #00722D; border-radius: 5px;"><i class="fas fa-globe me-2"></i>Website MTs</a>
-                <a href="https://ma-maarif1jo.pages.dev" class="nav-item nav-link px-4 py-1 btn-hover-animate" style="text-transform: capitalize; background-color: #00722D; color: #ffffff !important; border: 1px solid #00722D; border-radius: 5px;"><i class="fas fa-globe me-2"></i>Website MA</a>
+                <!-- Desktop Navigation Tabs -->
+                <nav class="hidden lg:flex items-center gap-2 bg-slate-100/90 p-1.5 rounded-2xl border border-slate-200/70">
+                    <button onclick="switchTab('portal')" data-tab="portal"
+                            class="nav-tab-desktop px-5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center gap-2 bg-maarif-700 text-white shadow-sm">
+                        <i class="fas fa-home"></i> Beranda
+                    </button>
+                    <button onclick="switchTab('mts')" data-tab="mts"
+                            class="nav-tab-desktop px-5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center gap-2 text-slate-600 hover:text-maarif-700 hover:bg-white">
+                        <i class="fas fa-school"></i> Website MTs
+                    </button>
+                    <button onclick="switchTab('ma')" data-tab="ma"
+                            class="nav-tab-desktop px-5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center gap-2 text-slate-600 hover:text-maarif-700 hover:bg-white">
+                        <i class="fas fa-graduation-cap"></i> Website MA
+                    </button>
+                </nav>
             </div>
         </div>
-    </nav>
-    <!-- Navbar End -->
-	
-	<!-- Cover Start -->
-    <div class="mb-4 container-fluid p-0">
-        <div class="mb-4 owl-carousel header-carousel position-relative">
-            <div class="owl-carousel-item position-relative">
-                <img class="img-fluid" src="web/img/cover.jpg">
-                <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center">
-                    <div class="container-xxl">
-                        <div class="row justify-content-start">
-                            <div class="text-center">
-                                <h4 class="text-primary mb-1 animated slideInDown">Selamat Datang di</h4>
-                                <h5 class="text-primary mb-4 animated slideInDown">Portal Website</h5>
-                                <h2 class="display-6 text-primary mb-0 animated slideInDown">MTs-MA MA'ARIF 1 JOMBANG</h2>
-                                <p class="fs-5 text-primary mb-0 animated slideInDown"><small>Kauman Utara Gg. I/09 Jombang</small></p>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-6 sm:space-y-8">
+
+        <!-- ======================================================= -->
+        <!-- TAB 1: BERANDA PORTAL (UTAMA)                           -->
+        <!-- ======================================================= -->
+        <section id="tab-portal" class="tab-content animate-fade-in space-y-6 sm:space-y-8">
+            <!-- Diisi otomatis dari TAB_CONTENT_CONFIG.portal -->
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- TAB 2: WEBSITE MTs (DUPLIKASI TERPISAH VIA SKRIP)        -->
+        <!-- ======================================================= -->
+        <section id="tab-mts" class="tab-content hidden animate-fade-in !mt-0 space-y-6 sm:space-y-8">
+            <!-- Diisi otomatis dari TAB_CONTENT_CONFIG.mts -->
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- TAB 3: WEBSITE MA (DUPLIKASI TERPISAH VIA SKRIP)         -->
+        <!-- ======================================================= -->
+        <section id="tab-ma" class="tab-content hidden animate-fade-in !mt-0 space-y-6 sm:space-y-8">
+            <!-- Diisi otomatis dari TAB_CONTENT_CONFIG.ma -->
+        </section>
+
+    </main>
+
+    <!-- ==================== TEMPLATE KONTEN TAB ==================== -->
+    <template id="tab-section-template">
+        <!-- HERO / COVER -->
+        <div class="relative rounded-3xl overflow-hidden shadow-xl shadow-emerald-950/10 border border-white/60 bg-maarif-900">
+            <img data-field="coverImg" src="web/img/cover.jpg" alt="Gedung MTs-MA Ma'arif 1 Jombang"
+                 onerror="this.onerror=null;this.src='https://placehold.co/1200x480/005a23/ffffff?text=MTs-MA+Maarif+1+Jombang';"
+                 class="w-full h-72 sm:h-96 object-cover opacity-55">
+            <!-- Gradient Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-t from-maarif-900 via-maarif-900/50 to-transparent"></div>
+
+            <!-- Hero Text -->
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4 sm:px-8">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-emerald-100 text-xs sm:text-sm font-medium mb-3">
+                    <i class="fas fa-mosque text-gold-400"></i> <span data-field="heroBadge"></span>
+                </span>
+                <p data-field="heroSubtitle" class="text-emerald-100 text-sm sm:text-lg font-medium mb-1"></p>
+                <h2 data-field="heroTitle" class="font-display font-extrabold text-2xl sm:text-4xl lg:text-5xl text-white tracking-tight drop-shadow-sm mb-2"></h2>
+                <p class="text-emerald-100/90 text-xs sm:text-base flex items-center gap-1.5 mb-6">
+                    <i class="fas fa-map-marker-alt text-gold-400"></i> <span data-field="heroAddress"></span>
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <button data-action="ctaMts"
+                            class="px-6 py-2.5 rounded-full bg-white text-maarif-800 hover:bg-emerald-50 font-bold text-sm shadow-lg transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-2">
+                        <i class="fas fa-school text-maarif-700"></i> <span data-field="ctaMtsLabel"></span>
+                    </button>
+                    <button data-action="ctaMa"
+                            class="px-6 py-2.5 rounded-full bg-maarif-600 text-white hover:bg-maarif-500 border border-emerald-400/40 font-bold text-sm shadow-lg transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-2">
+                        <i class="fas fa-graduation-cap"></i> <span data-field="ctaMaLabel"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- RUNNING TEXT (MARQUEE) -->
+        <div class="bg-white rounded-2xl shadow-sm border border-emerald-100 overflow-hidden flex items-center">
+            <div class="bg-maarif-700 text-white px-4 py-3 flex items-center gap-2 shrink-0 z-10 shadow-md">
+                <i class="fas fa-bullhorn animate-pulse"></i>
+                <span data-field="marqueeBadgeLabel" class="hidden sm:inline text-xs font-bold uppercase tracking-wider"></span>
+            </div>
+            <div class="marquee-wrapper overflow-hidden flex-1 py-2.5">
+                <div data-field="marqueeTrack" class="animate-marquee flex whitespace-nowrap text-sm font-medium text-slate-700"></div>
+            </div>
+        </div>
+
+        <!-- KEGIATAN-KEGIATAN MADRASAH -->
+        <div data-field="gallerySection" class="bg-white rounded-3xl p-5 sm:p-8 shadow-sm border border-slate-200/80">
+            <div class="flex flex-row items-end justify-between gap-3 sm:gap-4 mb-6">
+                <div class="min-w-0">
+                    <span data-field="galleryLabel" class="text-xs font-bold uppercase tracking-widest text-maarif-700"></span>
+                    <h3 data-field="galleryTitle" class="font-display font-extrabold text-lg sm:text-2xl text-slate-900 mt-1"></h3>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button data-action="scrollLeft" aria-label="Geser Kiri"
+                            class="w-10 h-10 rounded-full border border-slate-200 hover:bg-maarif-50 hover:border-maarif-300 text-slate-600 hover:text-maarif-700 flex items-center justify-center transition">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button data-action="scrollRight" aria-label="Geser Kanan"
+                            class="w-10 h-10 rounded-full border border-slate-200 hover:bg-maarif-50 hover:border-maarif-300 text-slate-600 hover:text-maarif-700 flex items-center justify-center transition">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Horizontal Scroll / Carousel Cards -->
+            <div data-field="galleryCarousel" class="flex gap-4 sm:gap-5 overflow-x-auto hide-scrollbar snap-x snap-mandatory pb-3"></div>
+
+            <!-- YouTube Button -->
+            <div class="mt-6 text-center">
+                <a data-field="youtubeLink" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-sm shadow-md shadow-red-600/20 transition-all hover:-translate-y-0.5">
+                    <i class="fab fa-youtube text-lg"></i> <span data-field="youtubeLabel"></span>
+                </a>
+            </div>
+        </div>
+
+        <!-- GRID BAWAH: FLYER PPDB (KIRI) & INFO/PETA/VISI/FORMULIR (KANAN) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+            <!-- KOLOM KIRI: FLYER & BROSUR PPDB -->
+            <div class="lg:col-span-6 bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200/80 flex flex-col h-full">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-display font-bold text-lg text-slate-900 flex items-center gap-2">
+                        <i class="fas fa-bullhorn text-maarif-700"></i> <span data-field="ppdbTitle"></span>
+                    </h3>
+                    <span data-field="ppdbStatus" class="px-3 py-1 rounded-full bg-maarif-50 text-maarif-700 text-xs font-bold border border-maarif-200"></span>
+                </div>
+                <div data-field="ppdbFlyerWrapper" class="rounded-2xl overflow-hidden border border-slate-200 mb-4 bg-slate-50 flex-1 flex items-center justify-center">
+                    <img data-field="ppdbFlyer" src="web/img/ppdb.jpg" alt="Flyer PPDB MTs-MA Ma'arif 1 Jombang"
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x800/00722D/ffffff?text=Flyer+PPDB+MTs-MA+Maarif+1';"
+                         class="w-full h-full object-cover">
+                </div>
+                <div data-field="brosurGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-auto"></div>
+            </div>
+
+            <!-- KOLOM KANAN: PETA, KONTAK, VISI, FORMULIR -->
+            <div class="lg:col-span-6 flex flex-col h-full">
+                <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200/80 flex flex-col h-full justify-between space-y-5">
+                    <div data-field="mapContactGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-5 items-center">
+                        <!-- Google Maps Embed -->
+                        <div class="relative w-full h-56 rounded-2xl overflow-hidden border border-slate-200 shadow-inner bg-slate-100">
+                            <iframe data-field="mapEmbed" width="100%" height="100%"
+                                    class="absolute inset-0 w-full h-full border-0 block z-10" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Lokasi MTs-MA Ma'arif 1 Jombang"></iframe>
+                            <div data-field="mapFallback" class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-maarif-50 text-slate-700">
+                                <i class="fas fa-map-marked-alt text-2xl text-maarif-700 mb-2"></i>
+                                <p data-field="mapFallbackText" class="text-xs font-semibold text-slate-800 mb-2"></p>
+                                <a data-field="mapExternalLink" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-maarif-700 hover:bg-maarif-800 text-white text-xs font-semibold transition">
+                                    <i class="fas fa-external-link-alt"></i> <span data-field="mapExternalLabel"></span>
+                                </a>
                             </div>
-							<div class="mb-2 text-center position-absolute" style="bottom: 10px;right: 0px;left: 0px">
-								<a href="https://mts-maarif1jo.pages.dev" class="btn bg-primary btn-hover-animate text-white py-1 p-4 wow fadeInUp me-3" style="border:1px solid #00722D;border-radius: 20px"><i class="fas fa-globe me-2"></i>Website MTs</a>
-								<a href="https://ma-maarif1jo.pages.dev" class="btn bg-primary btn-hover-animate text-white py-1 p-4 wow fadeInUp" style="border:1px solid #00722D;border-radius: 20px"><i class="fas fa-globe me-2"></i>Website MA</a>
+                        </div>
+
+                        <!-- Info Kontak -->
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-11 h-11 rounded-2xl bg-maarif-50 text-maarif-700 flex items-center justify-center shrink-0 border border-maarif-100">
+                                    <i class="fas fa-map-marker-alt text-lg"></i>
+                                </div>
+                                <div>
+                                    <h4 data-field="addressLabel" class="font-bold text-slate-900 text-sm"></h4>
+                                    <p data-field="contactAddress" class="text-slate-600 text-xs sm:text-sm leading-relaxed"></p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-11 h-11 rounded-2xl bg-maarif-50 text-maarif-700 flex items-center justify-center shrink-0 border border-maarif-100">
+                                    <i class="fas fa-phone-alt text-lg"></i>
+                                </div>
+                                <div>
+                                    <h4 data-field="phoneLabel" class="font-bold text-slate-900 text-sm"></h4>
+                                    <p data-field="contactPhones" class="text-slate-600 text-xs sm:text-sm leading-relaxed"></p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-11 h-11 rounded-2xl bg-maarif-50 text-maarif-700 flex items-center justify-center shrink-0 border border-maarif-100">
+                                    <i class="fas fa-envelope-open text-lg"></i>
+                                </div>
+                                <div>
+                                    <h4 data-field="emailLabel" class="font-bold text-slate-900 text-sm"></h4>
+                                    <a data-field="contactEmail" class="text-maarif-700 hover:underline text-xs sm:text-sm break-all"></a>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-		<div class="container-xxl">
-            <div class="">
-                <div class="d-flex align-items-center bg-light" style="border-radius: 5px;">
-                    <div class="d-flex align-items-center justify-content-center flex-shrink-0 bg-primary" style="border-radius: 5px; width: 50px; height: 30px;">
-                        <i class="fa fa-bullhorn text-white"></i>
+
+                    <!-- Visi Madrasah -->
+                    <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-maarif-50 to-emerald-50/40 border border-maarif-200/80">
+                        <div class="flex items-center gap-2 text-maarif-800 font-bold text-sm mb-2">
+                            <i class="fas fa-quote-left text-maarif-600"></i> <span data-field="visiTitle"></span>
+                        </div>
+                        <p data-field="visiText" class="text-slate-700 text-sm leading-relaxed text-justify"></p>
                     </div>
-                    <div class="text-dark top-0 start-0 d-flex align-items-center">
-                        <marquee>
-                            <span class="px-4">Selamat Datang di Portal Website MTs-MA Ma'arif 1 Jombang</span>|
-							<span class="px-4">Lembaga Pendidikan dibawah Naungan PC LP Ma'arif NU Jombang</span>|
-							<span class="px-4">Madrasahnya para Muassis NU</span>|
-							<span class="px-4">Pendidikan adalah Jalan, bukan Tujuan</span>|
-							<span class="px-4">Masa depanmu adalah apa yang kamu lakukan hari ini</span>|
-							<span class="px-4">Masa depan yang baik dimulai dengan belajar di MTs-MA Ma'arif 1 Jombang</span>|
-							<span class="px-4">Daftar sekarang juga !!!</span>
-                        </marquee>
+
+                    <!-- Download Formulir (.pdf) -->
+                    <div>
+                        <h4 class="font-display font-bold text-sm text-maarif-800 mb-3 flex items-center gap-2">
+                            <i class="fas fa-file-pdf text-red-500"></i> <span data-field="pdfSectionTitle"></span>
+                        </h4>
+                        <div data-field="pdfGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                    </div>
+
+                    <!-- Formulir PPDB Online -->
+                    <div>
+                        <h4 class="font-display font-bold text-sm text-maarif-800 mb-3 flex items-center gap-2">
+                            <i class="fas fa-globe text-maarif-600"></i> <span data-field="onlineFormSectionTitle"></span>
+                        </h4>
+                        <div data-field="onlineFormGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-    <!-- Cover End -->
+    </template>
 
-	<!-- Berita Terbaru Start -->
-    <div class="mb-4 container-xxl">
-        <div class="card shadow-sm card-body wow fadeInUp" data-wow-delay="0.1s">
-            <div class="text-center">
-                <h4 class="text-primary mb-4">KEGIATAN² MADRASAH</h4>
-            </div>
-            <div class="mb-4 owl-carousel testimonial-carousel position-relative wow fadeInUp" data-wow-delay="0.3s">
-				
-				<div class="testimonial-item text-center">
-					<img class="img-fluid mb-2" style="border-radius: 5px;height: 200px;object-fit: cover;" src="web/img/2025-01-30.jpg">                    
-                    <p>Kamis, 30 Januari 2025</p>					
-                    <p class="mb-2 text-primary"><b><font size="+1">Kaisa Auni Ma'ruf (MTs) - Keutamaan Sholat | Peringatan Isra' Mi'raj Nabi Muhammad SAW</font></b></p>
-                </div>
-				<div class="testimonial-item text-center">
-					<img class="img-fluid mb-2" style="border-radius: 5px;height: 200px;object-fit: cover;" src="web/img/2025-01-30b.jpg">                    
-                    <p>Kamis, 30 Januari 2025</p>					
-                    <p class="mb-2 text-primary"><b><font size="+1">Julvikar (MA) - Makna Perjalanan Spiritual Isra' Mi'raj | Peringatan Isra' Mi'raj Nabi Muhammad SAW</font></b></p>
-                </div>
-				<div class="testimonial-item text-center">
-					<img class="img-fluid mb-2" style="border-radius: 5px;height: 200px;object-fit: cover;" src="web/img/2024-09-14.jpg">                    
-                    <p>Sabtu, 14 September 2024</p>					
-                    <p class="mb-2 text-primary"><b><font size="+1">MTs-MA Ma'arif 1 Jombang pada Karnaval di Desa Jombang 2024</font></b></p>
-                </div>
-				<div class="testimonial-item text-center">
-					<img class="img-fluid mb-2" style="border-radius: 5px;height: 200px;object-fit: cover;" src="web/img/2024-08-16.jpg">                    
-                    <p>Jum'at, 16 Agustus 2024</p>					
-                    <p class="mb-2 text-primary"><b><font size="+1">Lomba Agustusan di MTs-MA Ma'arif 1 Jombang</font></b></p>
-                </div>
-				<div class="testimonial-item text-center">
-					<img class="img-fluid mb-2" style="border-radius: 5px;height: 200px;object-fit: cover;" src="web/img/2024-05-18.jpg">                    
-                    <p>Sabtu, 18 Mei 2024</p>					
-                    <p class="mb-2 text-primary"><b><font size="+1">Lepas Purna Siswa MTs Ma'arif 1 Jombang TP 2023/2024</font></b></p>
-                </div>
-				<div class="testimonial-item text-center">
-					<img class="img-fluid mb-2" style="border-radius: 5px;height: 200px;object-fit: cover;" src="web/img/2024-05-18b.jpg">
-                    <p>Sabtu, 18 Mei 2024</p>					
-                    <p class="mb-2 text-primary"><b><font size="+1">Lepas Purna Siswa MA Ma'arif 1 Jombang TP 2023/2024</font></b></p>
-                </div>
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="mt-auto border-t border-emerald-900/10 bg-white/90 backdrop-blur-sm pt-5 pb-20 lg:py-5 text-center">
+        <p id="footer-text" class="text-xs sm:text-sm text-slate-600"></p>
+    </footer>
 
-            </div>
-			<div class="text-center">
-                <a href="https://www.youtube.com/@mtsmamaarif1jombang/videos" class="btn bg-primary btn-hover-animate text-white py-1 p-4 wow fadeInUp" style="border:1px solid #00722D;border-radius: 5px"><i class="fab fa-youtube me-2"></i>Kunjungi Kanal YouTube Kami</a>
-            </div>
+    <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-50 glass-nav border-t border-slate-200/80 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] safe-bottom">
+        <div class="flex items-center justify-around py-2 px-2">
+            <button onclick="switchTab('portal')" data-tab="portal"
+                    class="nav-tab-mobile flex flex-col items-center justify-center w-1/3 gap-0.5 text-maarif-700 transition-colors">
+                <div class="icon-pill w-16 h-8 rounded-full flex items-center justify-center bg-maarif-700/15 transition-colors">
+                    <i class="fas fa-home text-lg"></i>
+                </div>
+                <span class="text-xs font-bold">Beranda</span>
+            </button>
+            <button onclick="switchTab('mts')" data-tab="mts"
+                    class="nav-tab-mobile flex flex-col items-center justify-center w-1/3 gap-0.5 text-slate-500 transition-colors">
+                <div class="icon-pill w-16 h-8 rounded-full flex items-center justify-center transition-colors">
+                    <i class="fas fa-school text-lg"></i>
+                </div>
+                <span class="text-xs font-semibold">Website MTs</span>
+            </button>
+            <button onclick="switchTab('ma')" data-tab="ma"
+                    class="nav-tab-mobile flex flex-col items-center justify-center w-1/3 gap-0.5 text-slate-500 transition-colors">
+                <div class="icon-pill w-16 h-8 rounded-full flex items-center justify-center transition-colors">
+                    <i class="fas fa-graduation-cap text-lg"></i>
+                </div>
+                <span class="text-xs font-semibold">Website MA</span>
+            </button>
         </div>
-    </div>
-    <!-- Berita Terbaru End -->
-	
-	<!-- Start -->
-    <div class="mb-0 container-xxl">
-        <div class="wow fadeInUp" data-wow-delay="0.1s">
-        	<div class="row g-3">
-        		<div class="col-lg-6 col-sm-6 mb-2">
-            		<div class="card card-body d-flex">
-						<img class="img-fluid  mb-2" style="border-radius: 5px; width: 100%;" src="web/img/ppdb.jpg">
-						<div class="d-flex gap-2 w-100">
-							<a class="btn bg-primary btn-hover-animate w-100 text-white py-2 px-2 wow fadeInUp" style="border:1px solid #00722D;border-radius: 5px; font-size: 0.9rem; white-space: nowrap;" href="web/img/brosurMTs.jpg">
-								<i class="fas fa-file-image me-2"></i>Brosur PPDB MTs
-							</a>
-							<a class="btn bg-primary btn-hover-animate w-100 text-white py-2 px-2 wow fadeInUp" style="border:1px solid #00722D;border-radius: 5px; font-size: 0.9rem; white-space: nowrap;" href="web/img/brosurMA.jpg">
-								<i class="fas fa-file-image me-2"></i>Brosur PPDB MA
-							</a>
-						</div>
-            		</div>
-        		</div>
-        		<div class="col-lg-6 col-sm-6">
-            		<div class="card shadow-sm card-body wow fadeInUp" data-wow-delay="0.1s">
-						<div class="row g-3 mb-3">
-							<div class="col-lg-6 col-sm-12">
-								<iframe style="border-radius: 5px;" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d569.0223088568438!2d112.23166039204095!3d-7.536188561664016!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e783ff8a8ca64e5%3A0x1cf7f0791900addd!2sMTs%2C%20MA%20Ma&#39;arif%201!5e1!3m2!1sen!2sus!4v1684651966390!5m2!1sen!2sus" width="100%" height="203"></iframe>
-							</div>
-							<div class="col-lg-6 col-sm-12">
-								<div class="d-flex align-items-center mb-3" style="border-radius: 5px;">
-									<div class="d-flex align-items-center justify-content-center flex-shrink-0 bg-primary" style="border-radius: 30px; width: 56px; height: 56px;">
-										<i class="fa fa-1x fa-map-marker-alt text-white"></i>
-									</div>
-									<div class="ms-3">
-										<p class="mb-0 text-primary"><b><font size="+1">Alamat</font></b></p>
-										<p class="mb-0"><small>Kauman Utara Gg. 1/09 Jombang</small></p>
-									</div>
-								</div>
-								<div class="d-flex align-items-center mb-3" style="border-radius: 5px;">
-									<div class="d-flex align-items-center justify-content-center flex-shrink-0 bg-primary" style="border-radius: 30px; width: 56px; height: 56px;">
-										<i class="fa fa-1x fa-phone-alt text-white"></i>
-									</div>
-									<div class="ms-3">
-										<p class="mb-0 text-primary"><b><font size="+1">Kontak Person</font></b></p>
-										<p class="mb-0"><small>0857 4840 8728, 0857 0672 8813</small></p>
-									</div>
-								</div>
-								<div class="d-flex align-items-center mb-0" style="border-radius: 5px;">
-									<div class="d-flex align-items-center justify-content-center flex-shrink-0 bg-primary" style="border-radius: 30px; width: 56px; height: 56px;">
-										<i class="fa fa-1x fa-envelope-open text-white"></i>
-									</div>
-									<div class="ms-3">
-										<p class="mb-0 text-primary"><b><font size="+1">Email</font></b></p>
-										<p class="mb-0"><small>maarif1jombang@gmail.com</small></p>
-									</div>
-								</div>
-							</div>						
-						</div>
-						<div class="">
-							<div class="border d-flex align-items-center mb-4" style="border-radius: 5px">
-								<div class="container">
-									<p class="justify py-3 mb-0"><b>Visi Madrasah</b> "Terjaminnya Pendidikan yang Berkualitas, Mantap dalam Iman dan Taqwa, Berilmu Pengetahuan dan Berbudi Pekerti Luhur serta Terampil dalam Seni dan Berdaya Saing"</p>
-								</div>
-							</div>
-						</div>
-						
-						<h5 class="text-primary mb-2">Download Formulir (.pdf)</h5>
-						<div class="d-flex gap-2 w-100 mb-4">
-							<a class="btn bg-primary btn-hover-animate w-100 text-white py-2 px-2 wow fadeInUp" style="border:1px solid #00722D;border-radius: 5px; font-size: 0.9rem; white-space: nowrap;" href="web/img/Formulir2026MTs.pdf">
-								<i class="fas fa-file me-2"></i>Formulir PPDB MTs
-							</a>
-							<a class="btn bg-primary btn-hover-animate w-100 text-white py-2 px-2 wow fadeInUp" style="border:1px solid #00722D;border-radius: 5px; font-size: 0.9rem; white-space: nowrap;" href="web/img/Formulir2026MA.pdf">
-								<i class="fas fa-file me-2"></i>Formulir PPDB MA
-							</a>
-						</div>
-						
-						<h5 class="text-primary mb-2">Formulir PPDB Online</h5>
-						<div class="d-flex gap-2 w-100">
-							<a class="btn bg-primary btn-hover-animate w-100 text-white py-2 px-2 wow fadeInUp" style="border:1px solid #00722D;border-radius: 5px; font-size: 0.9rem; white-space: nowrap;" href="https://forms.gle/4qEaFNyEHkAZBRLA6">
-								<i class="fas fa-link me-2"></i>Formulir PPDB MTs
-							</a>
-							<a class="btn bg-primary btn-hover-animate w-100 text-white py-2 px-2 wow fadeInUp" style="border:1px solid #00722D;border-radius: 5px; font-size: 0.9rem; white-space: nowrap;" href="https://docs.google.com/forms/d/e/1FAIpQLSceEdy0WKY9eyfPoRAJklddUqVB3KsIvTVk6zlglJDISZQgkA/viewform">
-								<i class="fas fa-link me-2"></i>Formulir PPDB MA
-							</a>
-						</div>
-						
-					</div>
-        		</div>
-        	</div>
-        </div>
-    </div>
-    <!-- End -->
+    </nav>
 
-	<footer class=" footer py-3 text-center text-white"><small>Portal Website <a href="https://maarif1jo.pages.dev" class="text-decoration-none"><b> MTs-MA Ma'arif 1 Jombang</b></a></small></footer>
+    <!-- ==================== JAVASCRIPT TERPISAH PER TAB ==================== -->
+    <script>
+        /**
+         * Data bersama (bisa dipakai ulang antar tab atau dioverride per tab).
+         */
+        const SHARED_DATA = {
+            address: 'Kauman Utara Gg. I/09 Jombang',
+            addressLabel: 'Alamat',
+            contactAddress: 'Kauman Utara Gg. 1/09 Jombang',
+            phoneLabel: 'Kontak Person',
+            contactMts: '0857 4840 8728',
+            contactMa: '0857 0672 8813',
+            phonesHtml: '0857 4840 8728<br>0857 0672 8813',
+            emailLabel: 'Email',
+            email: 'maarif1jombang@gmail.com',
+            mapEmbed: 'https://maps.google.com/maps?q=-7.5361886,112.2316604+(MTs%2C%20MA%20Ma%27arif%201%20Jombang)&t=&z=17&ie=UTF8&iwloc=&output=embed',
+            mapFallbackText: 'Peta tidak dapat dimuat di frame ini',
+            mapExternalLink: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x2e783ff8a8ca64e5:0x1cf7f0791900addd?entry=gemini&utm_source=gemini&utm_campaign=gem-default',
+            mapExternalLabel: 'Buka di Google Maps',
+            youtubeUrl: 'https://www.youtube.com/@mtsmamaarif1jombang/videos',
+            youtubeLabel: 'Kunjungi Kanal YouTube Kami',
+            ppdbTitle: 'Informasi PPDB',
+            ppdbStatus: 'Dibuka',
+            ppdbFlyer: 'web/img/ppdb.jpg',
+            coverImg: 'web/img/cover.jpg',
+            marqueeBadgeLabel: 'Info',
+            visiTitle: 'Visi Madrasah',
+            visiText: '"Terjaminnya Pendidikan yang Berkualitas, Mantap dalam Iman dan Taqwa, Berilmu Pengetahuan dan Berbudi Pekerti Luhur serta Terampil dalam Seni dan Berdaya Saing"',
+            pdfSectionTitle: 'Download Formulir (.pdf)',
+            onlineFormSectionTitle: 'Formulir PPDB Online',
+            footerPrefix: '&copy; 2026 Portal Website',
+            footerBrandText: "MTs-MA Ma'arif 1 Jombang",
+            footerBrandHref: 'index.html',
+            marqueeItems: [
+                { text: 'Selamat Datang di Portal Website MTs-MA Ma\'arif 1 Jombang', highlight: false },
+                { text: 'Lembaga Pendidikan dibawah Naungan PC LP Ma\'arif NU Jombang', highlight: false },
+                { text: 'Madrasahnya para Muassis NU', highlight: false },
+                { text: 'Pendidikan adalah Jalan, bukan Tujuan', highlight: false },
+                { text: 'Masa depanmu adalah apa yang kamu lakukan hari ini', highlight: false },
+                { text: 'Masa depan yang baik dimulai dengan belajar di MTs-MA Ma\'arif 1 Jombang', highlight: false },
+                { text: 'Daftar sekarang juga !!!', highlight: true }
+            ],
+            galleryItems: [
+                {
+                    img: 'web/img/2025-01-30.jpg',
+                    fallback: 'https://placehold.co/600x400/00722D/ffffff?text=Kegiatan+MTs',
+                    badge: 'MTs',
+                    badgeClass: 'bg-maarif-700/90',
+                    date: 'Kamis, 30 Januari 2025',
+                    title: "Kaisa Auni Ma'ruf (MTs) - Keutamaan Sholat | Peringatan Isra' Mi'raj Nabi Muhammad SAW"
+                },
+                {
+                    img: 'web/img/2025-01-30b.jpg',
+                    fallback: 'https://placehold.co/600x400/005a23/ffffff?text=Kegiatan+MA',
+                    badge: 'MA',
+                    badgeClass: 'bg-emerald-900/90',
+                    date: 'Kamis, 30 Januari 2025',
+                    title: "Julvikar (MA) - Makna Perjalanan Spiritual Isra' Mi'raj | Peringatan Isra' Mi'raj Nabi Muhammad SAW"
+                },
+                {
+                    img: 'web/img/2024-09-14.jpg',
+                    fallback: 'https://placehold.co/600x400/16a34a/ffffff?text=Karnaval+2024',
+                    badge: 'MTs-MA',
+                    badgeClass: 'bg-slate-900/80',
+                    date: 'Sabtu, 14 September 2024',
+                    title: "MTs-MA Ma'arif 1 Jombang pada Karnaval di Desa Jombang 2024"
+                },
+                {
+                    img: 'web/img/2024-08-16.jpg',
+                    fallback: 'https://placehold.co/600x400/15803d/ffffff?text=Lomba+Agustusan',
+                    badge: 'MTs-MA',
+                    badgeClass: 'bg-slate-900/80',
+                    date: "Jum'at, 16 Agustus 2024",
+                    title: "Lomba Agustusan di MTs-MA Ma'arif 1 Jombang"
+                },
+                {
+                    img: 'web/img/2024-05-18.jpg',
+                    fallback: 'https://placehold.co/600x400/00722D/ffffff?text=Purna+Siswa+MTs',
+                    badge: 'MTs',
+                    badgeClass: 'bg-maarif-700/90',
+                    date: 'Sabtu, 18 Mei 2024',
+                    title: "Lepas Purna Siswa MTs Ma'arif 1 Jombang TP 2023/2024"
+                },
+                {
+                    img: 'web/img/2024-05-18b.jpg',
+                    fallback: 'https://placehold.co/600x400/005a23/ffffff?text=Purna+Siswa+MA',
+                    badge: 'MA',
+                    badgeClass: 'bg-emerald-900/90',
+                    date: 'Sabtu, 18 Mei 2024',
+                    title: "Lepas Purna Siswa MA Ma'arif 1 Jombang TP 2023/2024"
+                }
+            ],
+            brosurLinks: [
+                { label: 'Brosur PPDB MTs', href: 'web/img/brosurMTs.jpg', icon: 'fas fa-file-image' },
+                { label: 'Brosur PPDB MA', href: 'web/img/brosurMA.jpg', icon: 'fas fa-file-image' }
+            ],
+            pdfLinks: [
+                { label: 'Formulir PPDB MTs', href: 'web/pdf/Formulir2026MTs.pdf', icon: 'fas fa-download' },
+                { label: 'Formulir PPDB MA', href: 'web/pdf/Formulir2026MA.pdf', icon: 'fas fa-download' }
+            ],
+            onlineFormLinks: [
+                { label: 'Formulir PPDB MTs', href: 'https://forms.gle/4qEaFNyEHkAZBRLA6', icon: 'fas fa-link' },
+                { label: 'Formulir PPDB MA', href: 'https://docs.google.com/forms/d/e/1FAIpQLSceEdy0WKY9eyfPoRAJklddUqVB3KsIvTVk6zlglJDISZQgkA/viewform', icon: 'fas fa-link' }
+            ]
+        };
 
-    <!-- Bottom Navigation Bar (WhatsApp Style) -->
-    <div class="bottom-nav-menu d-flex justify-content-around bg-white shadow-lg d-lg-none py-2">
-        <a href="index.html" class="nav-item active text-center text-decoration-none">
-            <div class="icon-wrapper mx-auto">
-                <i class="fas fa-home"></i>
-            </div>
-            <span class="d-block" style="font-size: 13px; font-weight: 600;">Beranda</span>
-        </a>
-        <a href="https://mts-maarif1jo.pages.dev" class="nav-item text-center text-decoration-none">
-            <div class="icon-wrapper mx-auto">
-                <i class="fas fa-globe"></i>
-            </div>
-            <span class="d-block" style="font-size: 13px; font-weight: 600;">Website MTs</span>
-        </a>
-        <a href="https://ma-maarif1jo.pages.dev" class="nav-item text-center text-decoration-none">
-            <div class="icon-wrapper mx-auto">
-                <i class="fas fa-globe"></i>
-            </div>
-            <span class="d-block" style="font-size: 13px; font-weight: 600;">Website MA</span>
-        </a>
-    </div>
+        /**
+         * Konfigurasi terpisah untuk masing-masing tab.
+         * Ubah teks, tautan, gambar, atau daftar konten di objek tab yang diinginkan.
+         */
+        const TAB_CONTENT_CONFIG = {
+            portal: {
+                ...SHARED_DATA,
+                showGallery: true,
+                heroBadge: "PC LP Ma'arif NU Jombang",
+                heroSubtitle: 'Selamat Datang di Portal Website',
+                heroTitle: "MTs-MA MA'ARIF 1 JOMBANG",
+                ctaMtsLabel: 'Website MTs',
+                ctaMtsTarget: 'mts',
+                ctaMaLabel: 'Website MA',
+                ctaMaTarget: 'ma',
+                galleryLabel: 'Galeri & Dokumentasi',
+                galleryTitle: 'KEGIATAN² MADRASAH'
+            },
+            mts: {
+                ...SHARED_DATA,
+                ppdbFlyer: 'web/img/brosurMTs.jpg',
+                showGallery: false,
+                brosurLinks: [],
+                phonesHtml: SHARED_DATA.contactMts,
+                pdfLinks: SHARED_DATA.pdfLinks.filter(link => link.label.includes('MTs')),
+                onlineFormLinks: SHARED_DATA.onlineFormLinks.filter(link => link.label.includes('MTs')),
+                heroBadge: "PC LP Ma'arif NU Jombang",
+                heroSubtitle: 'Selamat Datang di Website',
+                heroTitle: "MTs MA'ARIF 1 JOMBANG",
+                ctaMtsLabel: 'Website MTs',
+                ctaMtsTarget: 'mts',
+                ctaMaLabel: 'Website MA',
+                ctaMaTarget: 'ma',
+                galleryLabel: 'Galeri & Dokumentasi',
+                galleryTitle: 'KEGIATAN² MADRASAH'
+            },
+            ma: {
+                ...SHARED_DATA,
+                ppdbFlyer: 'web/img/brosurMA.jpg',
+                showGallery: false,
+                brosurLinks: [],
+                phonesHtml: SHARED_DATA.contactMa,
+                pdfLinks: SHARED_DATA.pdfLinks.filter(link => link.label.includes('MA')),
+                onlineFormLinks: SHARED_DATA.onlineFormLinks.filter(link => link.label.includes('MA')),
+                heroBadge: "PC LP Ma'arif NU Jombang",
+                heroSubtitle: 'Selamat Datang di Website',
+                heroTitle: "MA MA'ARIF 1 JOMBANG",
+                ctaMtsLabel: 'Website MTs',
+                ctaMtsTarget: 'mts',
+                ctaMaLabel: 'Website MA',
+                ctaMaTarget: 'ma',
+                galleryLabel: 'Galeri & Dokumentasi',
+                galleryTitle: 'KEGIATAN² MADRASAH'
+            }
+        };
 
-    <!-- JavaScript Libraries -->
-    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="web/settings/wow.min.js"></script>
-    <script src="web/settings/easing.min.js"></script>
-    <script src="web/settings/waypoints.min.js"></script>
-    <script src="web/settings/owl.carousel.min.js"></script>
-    <script src="web/settings/main.js"></script>
-    
-    <style type="text/css">.justify {text-align: justify;}</style>
-    <style>.card {border: 1px solid #eff2f5;border-radius: 10px;box-shadow: none;}</style>
-    <style>.card-body {padding: 1.5rem 1.5rem;}</style>
-    
-    <!-- CSS Tambahan untuk Animasi Tombol & Bottom Menu -->
-    <style>
-        .btn-hover-animate {
-            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease !important;
-        }
-        .btn-hover-animate:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 15px rgba(0, 114, 45, 0.4);
-            filter: brightness(1.1);
-        }
-
-        /* Styling untuk Bottom Navigation Menu */
-        .bottom-nav-menu {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            z-index: 1030;
-            padding-bottom: env(safe-area-inset-bottom); /* Fix untuk iPhone */
-            border-top: 1px solid #eaeaea; /* Garis batas atas halus */
-        }
-        .bottom-nav-menu .nav-item {
-            color: #6c757d; /* Warna abu-abu saat tidak aktif */
-            transition: all 0.3s ease;
-            width: 33.33%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        /* Wadah Ikon untuk Bentuk Kapsul (Pill) */
-        .bottom-nav-menu .icon-wrapper {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 64px; /* Lebar kapsul */
-            height: 32px; /* Tinggi kapsul */
-            border-radius: 16px; /* Agar ujungnya bulat (setengah dari tinggi) */
-            margin-bottom: 1px;
-            transition: background-color 0.3s ease;
-        }
-
-        .bottom-nav-menu .icon-wrapper i {
-            font-size: 1.4rem;
-            color: #6c757d; /* Warna ikon saat tidak aktif */
-            transition: color 0.3s ease;
-        }
-
-        /* Efek Aktif (Halaman yang sedang dibuka) */
-        .bottom-nav-menu .nav-item.active .icon-wrapper {
-            background-color: rgba(0, 114, 45, 0.15); /* Warna hijau muda transparan */
+        /**
+         * Helper untuk merender item marquee (diulang 2x agar loop mulus).
+         */
+        function buildMarqueeHtml(items = []) {
+            const singleLoop = items.map(item => {
+                const cls = item.highlight ? 'px-6 font-bold text-maarif-700' : 'px-6';
+                return `<span class="${cls}">${item.text}</span><span class="text-maarif-500">•</span>`;
+            }).join('');
+            return singleLoop + singleLoop;
         }
 
-        .bottom-nav-menu .nav-item.active .icon-wrapper i {
-            color: #00722D; /* Warna ikon menjadi hijau gelap sesuai tema */
+        /**
+         * Helper untuk merender kartu galeri kegiatan.
+         */
+        function buildGalleryHtml(items = []) {
+            return items.map(card => `
+                <article class="min-w-[82%] sm:min-w-[46%] lg:min-w-[31%] snap-start bg-slate-50 rounded-2xl overflow-hidden border border-slate-200/70 hover:shadow-lg hover:border-maarif-200 transition-all group">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="${card.img}" alt="${card.title}"
+                             onerror="this.onerror=null;this.src='${card.fallback}';"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg ${card.badgeClass} text-white text-xs font-semibold backdrop-blur-sm">${card.badge}</span>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-xs text-slate-500 font-medium mb-1.5 flex items-center gap-1.5">
+                            <i class="far fa-calendar-alt text-maarif-700"></i> ${card.date}
+                        </p>
+                        <h4 class="font-bold text-slate-800 text-sm sm:text-base leading-snug group-hover:text-maarif-700 transition-colors">
+                            ${card.title}
+                        </h4>
+                    </div>
+                </article>
+            `).join('');
         }
 
-        .bottom-nav-menu .nav-item.active span {
-            font-weight: 700 !important; /* Membuat teks sedikit lebih tebal saat aktif */
+        /**
+         * Helper untuk merender tombol tautan (brosur, PDF, formulir online).
+         */
+        function buildActionLinksHtml(links = [], styleClass) {
+            return links.map(link => `
+                <a href="${link.href}" target="_blank" rel="noopener noreferrer" class="${styleClass}">
+                    <i class="${link.icon}"></i> ${link.label}
+                </a>
+            `).join('');
         }
-        
-        /* Memberikan jarak padding bawah agar konten website tidak tertutup menu */
-        @media (max-width: 991px) {
-            body {
-                padding-bottom: 70px;
+
+        /**
+         * Menyinkronkan teks footer dengan konfigurasi tab aktif (default: portal).
+         */
+        function renderFooter(tabName = 'portal') {
+            const config = TAB_CONTENT_CONFIG[tabName] || TAB_CONTENT_CONFIG.portal;
+            const footerEl = document.getElementById('footer-text');
+            if (!footerEl) return;
+            const prefix = config.footerPrefix ?? SHARED_DATA.footerPrefix;
+            const brandHref = config.footerBrandHref ?? SHARED_DATA.footerBrandHref;
+            const brandText = config.footerBrandText ?? SHARED_DATA.footerBrandText;
+            footerEl.innerHTML = `${prefix} <a href="${brandHref}" onclick="switchTab('portal')" class="font-bold text-maarif-700 hover:underline">${brandText}</a>`;
+        }
+
+        /**
+         * Merender satu tab secara terpisah dari TAB_CONTENT_CONFIG[tabName].
+         */
+        function renderTabSection(tabName) {
+            const section = document.getElementById('tab-' + tabName);
+            const template = document.getElementById('tab-section-template');
+            const config = TAB_CONTENT_CONFIG[tabName];
+            if (!section || !template || !config) return;
+
+            const fragment = template.content.cloneNode(true);
+
+            const setText = (field, value) => {
+                const el = fragment.querySelector(`[data-field="${field}"]`);
+                if (el) el.textContent = value;
+            };
+            const setHtml = (field, value) => {
+                const el = fragment.querySelector(`[data-field="${field}"]`);
+                if (el) el.innerHTML = value;
+            };
+
+            // Hero
+            const coverImg = fragment.querySelector('[data-field="coverImg"]');
+            if (coverImg) coverImg.src = config.coverImg;
+            setText('heroBadge', config.heroBadge);
+            setText('heroSubtitle', config.heroSubtitle);
+            setText('heroTitle', config.heroTitle);
+            setText('heroAddress', config.address);
+            setText('ctaMtsLabel', config.ctaMtsLabel);
+            setText('ctaMaLabel', config.ctaMaLabel);
+
+            const ctaMtsBtn = fragment.querySelector('[data-action="ctaMts"]');
+            if (ctaMtsBtn) ctaMtsBtn.addEventListener('click', () => switchTab(config.ctaMtsTarget));
+            const ctaMaBtn = fragment.querySelector('[data-action="ctaMa"]');
+            if (ctaMaBtn) ctaMaBtn.addEventListener('click', () => switchTab(config.ctaMaTarget));
+
+            // Marquee
+            setText('marqueeBadgeLabel', config.marqueeBadgeLabel);
+            setHtml('marqueeTrack', buildMarqueeHtml(config.marqueeItems));
+
+            // Galeri
+            const gallerySection = fragment.querySelector('[data-field="gallerySection"]');
+            const shouldShowGallery = config.showGallery !== false;
+            if (gallerySection) {
+                gallerySection.classList.toggle('hidden', !shouldShowGallery);
+            }
+            setText('galleryLabel', config.galleryLabel);
+            setText('galleryTitle', config.galleryTitle);
+            const carousel = fragment.querySelector('[data-field="galleryCarousel"]');
+            if (carousel) {
+                carousel.id = 'kegiatan-carousel-' + tabName;
+                carousel.innerHTML = buildGalleryHtml(config.galleryItems);
+            }
+            const scrollLeftBtn = fragment.querySelector('[data-action="scrollLeft"]');
+            const scrollRightBtn = fragment.querySelector('[data-action="scrollRight"]');
+            if (scrollLeftBtn) scrollLeftBtn.addEventListener('click', () => scrollGallery(tabName, -1));
+            if (scrollRightBtn) scrollRightBtn.addEventListener('click', () => scrollGallery(tabName, 1));
+
+            const ytLink = fragment.querySelector('[data-field="youtubeLink"]');
+            if (ytLink) ytLink.href = config.youtubeUrl;
+            setText('youtubeLabel', config.youtubeLabel);
+
+            // PPDB & Brosur
+            setText('ppdbTitle', config.ppdbTitle);
+            setText('ppdbStatus', config.ppdbStatus);
+            const ppdbFlyerWrapper = fragment.querySelector('[data-field="ppdbFlyerWrapper"]');
+            if (ppdbFlyerWrapper) {
+                const hasBrosur = Array.isArray(config.brosurLinks) && config.brosurLinks.length > 0;
+                ppdbFlyerWrapper.classList.toggle('mb-4', hasBrosur);
+            }
+            const ppdbFlyer = fragment.querySelector('[data-field="ppdbFlyer"]');
+            if (ppdbFlyer) ppdbFlyer.src = config.ppdbFlyer;
+            setHtml(
+                'brosurGrid',
+                buildActionLinksHtml(
+                    config.brosurLinks,
+                    'flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-maarif-700 hover:bg-maarif-800 text-white font-semibold text-sm shadow-sm transition-all hover:-translate-y-0.5'
+                )
+            );
+
+            // Peta & Kontak
+            const mapContactGrid = fragment.querySelector('[data-field="mapContactGrid"]');
+            if (mapContactGrid) {
+                const isSingleColumnTab = tabName === 'mts' || tabName === 'ma';
+                mapContactGrid.classList.toggle('sm:grid-cols-2', !isSingleColumnTab);
+                mapContactGrid.classList.toggle('items-center', !isSingleColumnTab);
+            }
+            const mapEmbed = fragment.querySelector('[data-field="mapEmbed"]');
+            const mapFallback = fragment.querySelector('[data-field="mapFallback"]');
+            const mapExternalLink = fragment.querySelector('[data-field="mapExternalLink"]');
+            setText('mapFallbackText', config.mapFallbackText);
+            setText('mapExternalLabel', config.mapExternalLabel);
+            if (mapExternalLink) {
+                mapExternalLink.href = config.mapExternalLink || 'https://maps.google.com/?q=-7.5361886,112.2316604';
+            }
+            if (mapEmbed) {
+                mapEmbed.addEventListener('load', () => {
+                    if (mapFallback) mapFallback.classList.add('hidden');
+                });
+                mapEmbed.addEventListener('error', () => {
+                    mapEmbed.classList.add('hidden');
+                    if (mapFallback) mapFallback.classList.remove('hidden');
+                });
+                mapEmbed.src = config.mapEmbed;
+            }
+            setText('addressLabel', config.addressLabel);
+            setText('contactAddress', config.contactAddress);
+            setText('phoneLabel', config.phoneLabel);
+            setHtml('contactPhones', config.phonesHtml);
+            setText('emailLabel', config.emailLabel);
+            const emailLink = fragment.querySelector('[data-field="contactEmail"]');
+            if (emailLink) {
+                emailLink.href = 'mailto:' + config.email;
+                emailLink.textContent = config.email;
+            }
+
+            // Visi
+            setText('visiTitle', config.visiTitle);
+            setText('visiText', config.visiText);
+
+            // PDF & Formulir Online
+            setText('pdfSectionTitle', config.pdfSectionTitle);
+            setHtml(
+                'pdfGrid',
+                buildActionLinksHtml(
+                    config.pdfLinks,
+                    'flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-sm transition-all hover:-translate-y-0.5'
+                )
+            );
+            setText('onlineFormSectionTitle', config.onlineFormSectionTitle);
+            setHtml(
+                'onlineFormGrid',
+                buildActionLinksHtml(
+                    config.onlineFormLinks,
+                    'flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-maarif-700 hover:bg-maarif-800 text-white font-semibold text-sm shadow-md shadow-maarif-700/20 transition-all hover:-translate-y-0.5'
+                )
+            );
+
+            section.innerHTML = '';
+            section.appendChild(fragment);
+        }
+
+        /**
+         * Merender seluruh tab (Portal, MTs, MA) dan footer.
+         */
+        function initAllTabs() {
+            try {
+                ['portal', 'mts', 'ma'].forEach(renderTabSection);
+                renderFooter('portal');
+            } catch (err) {
+                console.error('Gagal merender tab:', err);
             }
         }
-    </style>
+
+        /**
+         * Berpindah antar tab halaman (Portal, MTs, MA) tanpa reload.
+         * @param {string} tabName - 'portal' | 'mts' | 'ma'
+         */
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(section => {
+                section.classList.add('hidden');
+            });
+
+            const activeSection = document.getElementById('tab-' + tabName);
+            if (activeSection) {
+                activeSection.classList.remove('hidden');
+            }
+
+            renderFooter(tabName);
+
+            document.querySelectorAll('.nav-tab-desktop').forEach(btn => {
+                if (btn.dataset.tab === tabName) {
+                    btn.className = 'nav-tab-desktop px-5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center gap-2 bg-maarif-700 text-white shadow-sm';
+                } else {
+                    btn.className = 'nav-tab-desktop px-5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center gap-2 text-slate-600 hover:text-maarif-700 hover:bg-white';
+                }
+            });
+
+            document.querySelectorAll('.nav-tab-mobile').forEach(btn => {
+                const pill = btn.querySelector('.icon-pill');
+                const label = btn.querySelector('span');
+                if (btn.dataset.tab === tabName) {
+                    btn.classList.remove('text-slate-500');
+                    btn.classList.add('text-maarif-700');
+                    pill.classList.add('bg-maarif-700/15');
+                    label.classList.remove('font-semibold');
+                    label.classList.add('font-bold');
+                } else {
+                    btn.classList.remove('text-maarif-700');
+                    btn.classList.add('text-slate-500');
+                    pill.classList.remove('bg-maarif-700/15');
+                    label.classList.remove('font-bold');
+                    label.classList.add('font-semibold');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * Menggeser galeri kegiatan secara horizontal pada tab tertentu.
+         * @param {string} tabName - 'portal' | 'mts' | 'ma'
+         * @param {number} direction - -1 untuk kiri, 1 untuk kanan
+         */
+        function scrollGallery(tabName, direction) {
+            const container = document.getElementById('kegiatan-carousel-' + tabName);
+            if (!container) return;
+            const scrollAmount = container.clientWidth * 0.75;
+            container.scrollBy({
+                left: direction * scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', initAllTabs);
+    </script>
 </body>
 
 </html>
