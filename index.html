@@ -4,10 +4,10 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portal Website Resmi MTs-MA Ma'arif 1 Jombang - Lembaga Pendidikan di bawah Naungan PC LP Ma'arif NU Jombang">
+    <meta name="description" content="Portal Website Resmi MTs-MA Ma'arif 1 Jombang">
     <meta property="og:image" content="web/img/thumbnail.jpg">
     <link rel="icon" href="web/img/icon.jpg" type="image/jpeg">
-    <title>MTs-MA Ma'arif 1 Jombang | Portal Resmi</title>
+    <title>MTs-MA Ma'arif 1 Jombang</title>
 
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,7 +44,7 @@
                         }
                     },
                     animation: {
-                        'marquee': 'marquee 32s linear infinite',
+                        'marquee': 'marquee 22s linear infinite',
                         'fade-in': 'fadeIn 0.45s ease-out forwards',
                     },
                     keyframes: {
@@ -150,7 +150,7 @@
                     </button>
                 </nav>
 
-                <!-- Mobile Hamburger Button (Tampil di HP / Tablet) -->
+                <!-- Mobile Hamburger Button -->
                 <button id="mobile-menu-toggle" type="button" onclick="toggleMobileHeaderMenu()"
                         aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-header-menu"
                         class="lg:hidden w-11 h-11 rounded-xl border border-slate-200 bg-white/95 text-slate-700 hover:bg-maarif-50 hover:border-maarif-200 hover:text-maarif-700 shadow-sm flex items-center justify-center transition-all duration-200 active:scale-95 focus:outline-none focus:ring-2 focus:ring-maarif-700/20">
@@ -159,38 +159,17 @@
             </div>
         </div>
 
-        <!-- Mobile Header Dropdown Menu (Sesuai Referensi Gambar, Modern & Elegan) -->
+        <!-- Mobile Header Dropdown Menu -->
         <div id="mobile-header-menu" class="lg:hidden border-t border-slate-200/70 bg-white/95 backdrop-blur-md">
-            <div id="mobile-header-menu-inner" class="max-w-7xl mx-auto px-4 py-3.5 space-y-2.5">
-                <!-- Diisi otomatis secara dinamis sesuai tab aktif (Portal / MTs / MA) -->
-            </div>
+            <div id="mobile-header-menu-inner" class="max-w-7xl mx-auto px-4 py-3.5 space-y-2.5"></div>
         </div>
     </header>
 
     <!-- ==================== MAIN CONTENT ==================== -->
     <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-24 sm:pt-7 sm:pb-24 lg:py-7 space-y-6 sm:space-y-8">
-
-        <!-- ======================================================= -->
-        <!-- TAB 1: BERANDA PORTAL (UTAMA)                           -->
-        <!-- ======================================================= -->
-        <section id="tab-portal" class="tab-content animate-fade-in space-y-6 sm:space-y-8">
-            <!-- Diisi otomatis dari TAB_CONTENT_CONFIG.portal -->
-        </section>
-
-        <!-- ======================================================= -->
-        <!-- TAB 2: WEBSITE MTs (DUPLIKASI TERPISAH VIA SKRIP)        -->
-        <!-- ======================================================= -->
-        <section id="tab-mts" class="tab-content hidden animate-fade-in !mt-0 space-y-6 sm:space-y-8">
-            <!-- Diisi otomatis dari TAB_CONTENT_CONFIG.mts -->
-        </section>
-
-        <!-- ======================================================= -->
-        <!-- TAB 3: WEBSITE MA (DUPLIKASI TERPISAH VIA SKRIP)         -->
-        <!-- ======================================================= -->
-        <section id="tab-ma" class="tab-content hidden animate-fade-in !mt-0 space-y-6 sm:space-y-8">
-            <!-- Diisi otomatis dari TAB_CONTENT_CONFIG.ma -->
-        </section>
-
+        <section id="tab-portal" class="tab-content animate-fade-in space-y-6 sm:space-y-8"></section>
+        <section id="tab-mts" class="tab-content hidden animate-fade-in !mt-0 space-y-6 sm:space-y-8"></section>
+        <section id="tab-ma" class="tab-content hidden animate-fade-in !mt-0 space-y-6 sm:space-y-8"></section>
     </main>
 
     <!-- ==================== TEMPLATE KONTEN TAB ==================== -->
@@ -200,10 +179,8 @@
             <img data-field="coverImg" src="web/img/cover.jpg" alt="Gedung MTs-MA Ma'arif 1 Jombang"
                  onerror="this.onerror=null;this.src='https://placehold.co/1200x480/005a23/ffffff?text=MTs-MA+Maarif+1+Jombang';"
                  class="w-full h-72 sm:h-96 object-cover opacity-55">
-            <!-- Gradient Overlay -->
             <div class="absolute inset-0 bg-gradient-to-t from-maarif-900 via-maarif-900/50 to-transparent"></div>
 
-            <!-- Hero Text -->
             <div class="absolute inset-0 flex flex-col items-center text-center px-4 sm:px-8 pt-6 sm:pt-8 pb-4 sm:pb-6">
                 <div class="flex-1 flex flex-col items-center justify-center">
                     <p data-field="heroSubtitle" class="text-emerald-100 text-sm sm:text-lg font-medium mb-1 leading-snug"></p>
@@ -213,20 +190,20 @@
                     </p>
                 </div>
 
-                <!-- CTA Buttons (Default untuk Beranda / Portal) -->
-                <div data-field="heroCtaContainer" class="flex flex-wrap items-center justify-center gap-3 mt-auto">
+                <!-- CTA Buttons (Beranda / Portal) -->
+                <div data-field="heroCtaContainer" class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-3 mt-auto">
                     <button data-action="ctaMts"
-                            class="px-6 py-2.5 rounded-full bg-white text-maarif-800 hover:bg-emerald-50 font-bold text-sm shadow-lg transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-2">
-                        <i class="fas fa-school text-maarif-700"></i> <span data-field="ctaMtsLabel"></span>
+                            class="px-2.5 py-2 sm:px-6 sm:py-2.5 rounded-full bg-white text-maarif-800 hover:bg-emerald-50 font-bold text-[11px] sm:text-sm leading-none shadow-lg transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-1.5 sm:gap-2">
+                        <i class="fas fa-school text-maarif-700 leading-none"></i> <span data-field="ctaMtsLabel" class="leading-none"></span>
                     </button>
                     <button data-action="ctaMa"
-                            class="px-6 py-2.5 rounded-full bg-maarif-600 text-white hover:bg-maarif-500 border border-emerald-400/40 font-bold text-sm shadow-lg transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-2">
-                        <i class="fas fa-graduation-cap"></i> <span data-field="ctaMaLabel"></span>
+                            class="px-2.5 py-2 sm:px-6 sm:py-2.5 rounded-full bg-maarif-600 text-white hover:bg-maarif-500 border border-emerald-400/40 font-bold text-[11px] sm:text-sm leading-none shadow-lg transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-1.5 sm:gap-2">
+                        <i class="fas fa-graduation-cap leading-none"></i> <span data-field="ctaMaLabel" class="leading-none"></span>
                     </button>
                 </div>
 
-                <!-- 4 Sub-Tab Menu (Khusus Tab MTs dan MA) -->
-                <div data-field="heroSubTabsContainer" class="hidden flex-nowrap items-center justify-start sm:justify-center gap-1.5 sm:gap-2 mt-auto w-full max-w-full overflow-x-auto hide-scrollbar px-1"></div>
+                <!-- Sub-Tab Menu (MTs & MA) -->
+                <div data-field="heroSubTabsContainer" class="hidden flex-nowrap items-center justify-center gap-1.5 sm:gap-2 mt-auto w-full max-w-full overflow-x-auto hide-scrollbar px-1"></div>
             </div>
         </div>
 
@@ -241,10 +218,11 @@
             </div>
         </div>
 
-        <!-- WADAH KONTEN SUB-TAB (DI BAWAH TEKS BERJALAN) -->
-        <div data-field="subTabPanel" class="hidden animate-fade-in">
-            <!-- Konten sub-tab aktif (Tentang Kami / Testimoni / PPDB / Portal App) akan dirender di sini -->
-        </div>
+        <!-- WADAH KONTEN SUB-TAB -->
+        <div data-field="subTabPanel" class="hidden animate-fade-in"></div>
+
+        <!-- WADAH PROFIL / TENTANG KAMI -->
+        <div data-field="aboutSection" class="hidden animate-fade-in"></div>
 
         <!-- KEGIATAN-KEGIATAN MADRASAH -->
         <div data-field="gallerySection" class="bg-white rounded-3xl p-5 sm:p-8 shadow-sm border border-slate-200/80">
@@ -265,10 +243,8 @@
                 </div>
             </div>
 
-            <!-- Horizontal Scroll / Carousel Cards -->
             <div data-field="galleryCarousel" class="flex gap-4 sm:gap-5 overflow-x-auto hide-scrollbar snap-x snap-mandatory pb-3"></div>
 
-            <!-- YouTube Button (full lebar di HP, otomatis menyesuaikan di layar lebih besar) -->
             <div class="mt-6 text-center">
                 <a data-field="youtubeLink" target="_blank" rel="noopener noreferrer"
                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-sm shadow-md shadow-red-600/20 transition-all hover:-translate-y-0.5">
@@ -277,10 +253,9 @@
             </div>
         </div>
 
-        <!-- GRID BAWAH: FLYER PPDB (KIRI) & INFO/PETA/VISI/FORMULIR (KANAN) -->
+        <!-- GRID BAWAH: FLYER SPMB (KIRI) & INFO/PETA/VISI/FORMULIR (KANAN) -->
         <div data-field="defaultInfoGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-
-            <!-- KOLOM KIRI: FLYER & BROSUR PPDB -->
+            <!-- KOLOM KIRI: FLYER & BROSUR SPMB -->
             <div class="lg:col-span-6 bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200/80 flex flex-col h-full">
                 <div class="flex items-center justify-between mb-4">
                     <h3 class="font-display font-bold text-lg text-slate-900 flex items-center gap-2">
@@ -289,8 +264,8 @@
                     <span data-field="ppdbStatus" class="px-3 py-1 rounded-full bg-maarif-50 text-maarif-700 text-xs font-bold border border-maarif-200"></span>
                 </div>
                 <div data-field="ppdbFlyerWrapper" class="rounded-2xl overflow-hidden border border-slate-200 mb-4 bg-slate-50 flex-1 flex items-center justify-center">
-                    <img data-field="ppdbFlyer" src="web/img/ppdb.jpg" alt="Flyer PPDB MTs-MA Ma'arif 1 Jombang"
-                         onerror="this.onerror=null;this.src='https://placehold.co/800x800/00722D/ffffff?text=Flyer+PPDB+MTs-MA+Maarif+1';"
+                    <img data-field="ppdbFlyer" src="web/img/ppdb.jpg" alt="Flyer SPMB MTs-MA Ma'arif 1 Jombang"
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x800/00722D/ffffff?text=Flyer+SPMB+MTs-MA+Maarif+1';"
                          class="w-full h-full object-cover">
                 </div>
                 <div data-field="brosurGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-auto"></div>
@@ -299,7 +274,7 @@
             <!-- KOLOM KANAN: PETA, KONTAK, VISI, FORMULIR -->
             <div class="lg:col-span-6 flex flex-col h-full">
                 <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200/80 flex flex-col h-full justify-between space-y-5">
-                    <div data-field="mapContactGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-5 items-center">
+                    <div data-field="mapContactGrid" class="grid grid-cols-1 gap-5">
                         <!-- Google Maps Embed -->
                         <div class="relative w-full h-56 rounded-2xl overflow-hidden border border-slate-200 shadow-inner bg-slate-100">
                             <iframe data-field="mapEmbed" width="100%" height="100%"
@@ -347,7 +322,7 @@
                     </div>
 
                     <!-- Visi Madrasah -->
-                    <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-maarif-50 to-emerald-50/40 border border-maarif-200/80">
+                    <div data-field="visiCard" class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-maarif-50 to-emerald-50/40 border border-maarif-200/80">
                         <div class="flex items-center gap-2 text-maarif-800 font-bold text-sm mb-2">
                             <i class="fas fa-quote-left text-maarif-600"></i> <span data-field="visiTitle"></span>
                         </div>
@@ -362,7 +337,7 @@
                         <div data-field="pdfGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
                     </div>
 
-                    <!-- Formulir PPDB Online -->
+                    <!-- Formulir SPMB Online -->
                     <div>
                         <h4 class="font-display font-bold text-sm text-maarif-800 mb-3 flex items-center gap-2">
                             <i class="fas fa-globe text-maarif-600"></i> <span data-field="onlineFormSectionTitle"></span>
@@ -406,11 +381,39 @@
         </div>
     </nav>
 
-    <!-- ==================== JAVASCRIPT TERPISAH PER TAB ==================== -->
+    <!-- ==================== JAVASCRIPT ==================== -->
     <script>
-        /**
-         * Data bersama (bisa dipakai ulang antar tab atau dioverride per tab).
-         */
+        const DEFAULT_TESTIMONIALS = [
+            {
+                name: 'Muhammad Syamsuri Badawi',
+                role: 'Alumni Tahun 2021',
+                photo: 'web/img/siswa-4.jpg',
+                fallback: 'https://placehold.co/300x300/004219/ffffff?text=Alumni+4',
+                quote: 'Saya sangat kagum terhadap para guru yang tampak tidak pernah lelah mengajari kami selama bersekolah di sini. Mereka telah memberikan ilmu yang bermanfaat dan terus mendorong kami untuk menjadi pribadi yang lebih baik.'
+            },
+            {
+                name: 'Linda Kurnia Rahmanita',
+                role: 'Alumni Tahun 2020',
+                photo: 'web/img/siswa-1.jpg',
+                fallback: 'https://placehold.co/300x300/00722D/ffffff?text=Alumni+1',
+                quote: 'Saya merasa sangat senang bisa mengenal Bapak dan Ibu Guru di sekolah. Saya juga merasa ilmu yang saya dapatkan sangat berguna untuk saya melanjutkan pendidikan ke jenjang berikutnya.'
+            },
+            {
+                name: 'Ahmad Rizki Setyawan',
+                role: 'Alumni Tahun 2017',
+                photo: 'web/img/siswa-2.jpg',
+                fallback: 'https://placehold.co/300x300/005a23/ffffff?text=Alumni+2',
+                quote: 'Banyak hal yang tidak bisa saya lupakan di sekolah ini. Semua membantu saya untuk terus tumbuh.'
+            },
+            {
+                name: 'Zaki Hanin Nafilah',
+                role: 'Alumni Tahun 2015',
+                photo: 'web/img/siswa-3.jpg',
+                fallback: 'https://placehold.co/300x300/16a34a/ffffff?text=Alumni+3',
+                quote: 'Saya bangga dan bahagia bisa bersekolah di sini, semua guru dan staf sangat ramah, baik, dan sabar menghadapi para murid. Banyak hal yang sudah saya dapatkan selama menempuh pendidikan di sini.'
+            }
+        ];
+
         const SHARED_DATA = {
             address: 'Kauman Utara Gg. I/09 Jombang',
             addressLabel: 'Alamat',
@@ -418,7 +421,6 @@
             phoneLabel: 'Kontak Person',
             contactMts: '<a href="https://wa.me/6285748408728" target="_blank" rel="noopener noreferrer" class="text-maarif-700 hover:underline inline-flex items-center gap-1.5"><i class="fab fa-whatsapp text-green-600"></i> Ati\' M. Albadri (Opm MTs)</a>',
             contactMa: '<a href="https://wa.me/6285706728813" target="_blank" rel="noopener noreferrer" class="text-maarif-700 hover:underline inline-flex items-center gap-1.5"><i class="fab fa-whatsapp text-green-600"></i> Masrul Rijal (Opm MA)</a>',
-            phonesHtml: '<a href="https://wa.me/6285748408728" target="_blank" rel="noopener noreferrer" class="text-maarif-700 hover:underline inline-flex items-center gap-1.5"><i class="fab fa-whatsapp text-green-600"></i> Ati\' M. Albadri (Opm MTs)</a><br><a href="https://wa.me/6285706728813" target="_blank" rel="noopener noreferrer" class="text-maarif-700 hover:underline inline-flex items-center gap-1.5"><i class="fab fa-whatsapp text-green-600"></i> Masrul Rijal (Opm MA)</a>',
             emailLabel: 'Email',
             email: 'maarif1jombang@gmail.com',
             mapEmbed: 'https://maps.google.com/maps?q=-7.5361886,112.2316604+(MTs%2C%20MA%20Ma%27arif%201%20Jombang)&t=&z=17&ie=UTF8&iwloc=&output=embed',
@@ -427,7 +429,7 @@
             mapExternalLabel: 'Buka di Google Maps',
             youtubeUrl: 'https://www.youtube.com/@mtsmamaarif1jombang/videos',
             youtubeLabel: 'Kunjungi Kanal YouTube Kami',
-            ppdbTitle: 'Informasi PPDB',
+            ppdbTitle: 'Informasi SPMB',
             ppdbStatus: 'Dibuka',
             ppdbFlyer: 'web/img/ppdb.jpg',
             coverImg: 'web/img/cover.jpg',
@@ -435,7 +437,7 @@
             visiTitle: 'Visi Madrasah',
             visiText: '"Terjaminnya Pendidikan yang Berkualitas, Mantap dalam Iman dan Taqwa, Berilmu Pengetahuan dan Berbudi Pekerti Luhur serta Terampil dalam Seni dan Berdaya Saing"',
             pdfSectionTitle: 'Download Formulir (.pdf)',
-            onlineFormSectionTitle: 'Formulir PPDB Online',
+            onlineFormSectionTitle: 'Formulir SPMB Online',
             footerPrefix: '&copy; 2026 Portal Website',
             footerBrandText: "MTs-MA Ma'arif 1 Jombang",
             footerBrandHref: 'index.html',
@@ -499,59 +501,24 @@
                 }
             ],
             brosurLinks: [
-                { label: 'Brosur PPDB MTs', href: 'web/img/brosurMTs.jpg', icon: 'fas fa-file-image' },
-                { label: 'Brosur PPDB MA', href: 'web/img/brosurMA.jpg', icon: 'fas fa-file-image' }
+                { label: 'Brosur SPMB MTs', href: 'web/img/brosurMTs.jpg', icon: 'fas fa-file-image' },
+                { label: 'Brosur SPMB MA', href: 'web/img/brosurMA.jpg', icon: 'fas fa-file-image' }
             ],
             pdfLinks: [
-                { label: 'Formulir PPDB MTs', href: 'web/pdf/Formulir2026MTs.pdf', icon: 'fas fa-download' },
-                { label: 'Formulir PPDB MA', href: 'web/pdf/Formulir2026MA.pdf', icon: 'fas fa-download' }
+                { label: 'Formulir SPMB MTs', href: 'web/pdf/Formulir2026MTs.pdf', icon: 'fas fa-download' },
+                { label: 'Formulir SPMB MA', href: 'web/pdf/Formulir2026MA.pdf', icon: 'fas fa-download' }
             ],
             onlineFormLinks: [
-                { label: 'Formulir PPDB MTs', href: 'https://forms.gle/4qEaFNyEHkAZBRLA6', icon: 'fas fa-link' },
-                { label: 'Formulir PPDB MA', href: 'https://docs.google.com/forms/d/e/1FAIpQLSceEdy0WKY9eyfPoRAJklddUqVB3KsIvTVk6zlglJDISZQgkA/viewform', icon: 'fas fa-link' }
-            ],
-            // Data testimoni alumni bersama (diurutkan dari tahun termuda, bisa dioverride per tab di TAB_CONTENT_CONFIG)
-            defaultTestimonials: [
-                {
-                    name: 'Muhammad Syamsuri Badawi',
-                    role: 'Alumni Tahun 2021',
-                    photo: 'web/img/siswa-4.jpg',
-                    fallback: 'https://placehold.co/300x300/004219/ffffff?text=Alumni+4',
-                    quote: 'Saya sangat kagum terhadap para guru yang tampak tidak pernah lelah mengajari kami selama bersekolah di sini. Mereka telah memberikan ilmu yang bermanfaat dan terus mendorong kami untuk menjadi pribadi yang lebih baik.'
-                },
-                {
-                    name: 'Linda Kurnia Rahmanita',
-                    role: 'Alumni Tahun 2020',
-                    photo: 'web/img/siswa-1.jpg',
-                    fallback: 'https://placehold.co/300x300/00722D/ffffff?text=Alumni+1',
-                    quote: 'Saya merasa sangat senang bisa mengenal Bapak dan Ibu Guru di sekolah. Saya juga merasa ilmu yang saya dapatkan sangat berguna untuk saya melanjutkan pendidikan ke jenjang berikutnya.'
-                },
-                {
-                    name: 'Ahmad Rizki Setyawan',
-                    role: 'Alumni Tahun 2017',
-                    photo: 'web/img/siswa-2.jpg',
-                    fallback: 'https://placehold.co/300x300/005a23/ffffff?text=Alumni+2',
-                    quote: 'Banyak hal yang tidak bisa saya lupakan di sekolah ini. Semua membantu saya untuk terus tumbuh.'
-                },
-                {
-                    name: 'Zaki Hanin Nafilah',
-                    role: 'Alumni Tahun 2015',
-                    photo: 'web/img/siswa-3.jpg',
-                    fallback: 'https://placehold.co/300x300/16a34a/ffffff?text=Alumni+3',
-                    quote: 'Saya bangga dan bahagia bisa bersekolah di sini, semua guru dan staf sangat ramah, baik, dan sabar menghadapi para murid. Banyak hal yang sudah saya dapatkan selama menempuh pendidikan di sini.'
-                }
+                { label: 'Formulir SPMB MTs', href: 'https://forms.gle/4qEaFNyEHkAZBRLA6', icon: 'fas fa-link' },
+                { label: 'Formulir SPMB MA', href: 'https://docs.google.com/forms/d/e/1FAIpQLSceEdy0WKY9eyfPoRAJklddUqVB3KsIvTVk6zlglJDISZQgkA/viewform', icon: 'fas fa-link' }
             ]
         };
 
-        /**
-         * Konfigurasi terpisah untuk masing-masing tab.
-         * Ubah teks, tautan, gambar, atau daftar konten sub-tab di objek tab yang diinginkan.
-         */
         const TAB_CONTENT_CONFIG = {
             portal: {
                 ...SHARED_DATA,
+                phonesHtml: `${SHARED_DATA.contactMts}<br>${SHARED_DATA.contactMa}`,
                 showGallery: true,
-                heroBadge: "PC LP Ma'arif NU Jombang",
                 heroSubtitle: '<span class="block text-base sm:text-2xl font-semibold">Selamat Datang di</span>Portal Website',
                 heroTitle: "MTs-MA MA'ARIF 1 JOMBANG",
                 ctaMtsLabel: 'Website MTs',
@@ -569,127 +536,77 @@
                 phonesHtml: SHARED_DATA.contactMts,
                 pdfLinks: SHARED_DATA.pdfLinks.filter(link => link.label.includes('MTs')),
                 onlineFormLinks: SHARED_DATA.onlineFormLinks.filter(link => link.label.includes('MTs')),
-                heroBadge: "PC LP Ma'arif NU Jombang",
                 heroSubtitle: '<span class="block text-base sm:text-2xl font-semibold">Selamat Datang di</span>Website',
                 heroTitle: "MTs MA'ARIF 1 JOMBANG",
-                ctaMtsLabel: 'Website MTs',
-                ctaMtsTarget: 'mts',
-                ctaMaLabel: 'Website MA',
-                ctaMaTarget: 'ma',
                 galleryLabel: 'Galeri & Dokumentasi',
                 galleryTitle: 'KEGIATAN² MADRASAH',
-                // 4 tombol sub-tab di banner MTs (isi content dapat diganti dengan teks/HTML sesuai kebutuhan)
+                aboutData: {
+                    badge: 'Profil Madrasah',
+                    heading: 'TENTANG KAMI',
+                    institution: "MTs MA'ARIF 1 JOMBANG",
+                    paragraphs: [
+                        "MTs Ma’arif 1 Jombang berdiri sejak tahun 1994 di bawah naungan Yayasan Perkumpulan Nahdlatul Ulama (NU), dengan legalitas Kemenkumham Nomor AHU-119.AH.01.08 Tahun 2013 dan Izin Operasional MTsS/17.0044/2016 (Nomor 1405 Tahun 2016). Madrasah kami beralamat di Kauman Utara Gg. I/09, Jombang.",
+                        "Fokus kegiatan kami berpusat pada penumbuhkembangan sikap, perilaku, serta amaliah keagamaan Islam Aswaja. Kami berkomitmen memacu semangat belajar siswa, memfasilitasi pengembangan bakat dan minat, serta menerapkan manajemen partisipatif yang melibatkan seluruh warga madrasah, komite, dan para pemangku kepentingan (stakeholders). Melalui sinergi ini, kami optimistis mewujudkan madrasah sebagai lembaga pendidikan yang unggul dan tepercaya di tengah masyarakat."
+                    ],
+                    profileImg: 'web/img/profil.jpg',
+                    profileFallback: 'https://placehold.co/640x360/00722D/ffffff?text=Profil+MTs+Maarif+1',
+                    videoUrl: 'https://www.youtube.com/embed/TqaSr7kt-wM',
+                    highlights: [
+                        { icon: 'fas fa-calendar-check', label: 'Berdiri 1994', desc: 'Legalitas Kemenkumham & Izin Operasional' },
+                        { icon: 'fas fa-mosque', label: 'Islam Aswaja', desc: 'Amaliah keagamaan & karakter NU' },
+                        { icon: 'fas fa-handshake', label: 'Kolaboratif', desc: 'Manajemen partisipatif madrasah' }
+                    ]
+                },
                 subTabs: [
                     {
-                        id: 'tentang-kami',
-                        label: 'Tentang Kami',
-                        icon: 'fas fa-info-circle',
-                        title: 'Tentang Kami - MTs Ma\'arif 1 Jombang',
-                        content: `
-                            <div class="space-y-6">
-                                <!-- Tentang Kami Start -->
-                                <div class="rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-sm">
-                                    <h5 class="text-maarif-700 font-display font-extrabold text-center text-base sm:text-lg tracking-wide uppercase">TENTANG KAMI</h5>
-                                    <p class="text-slate-500 text-center text-xs sm:text-sm font-medium mt-0.5 mb-5">MTs MA'ARIF 1 JOMBANG</p>
-                                    <p style="text-indent: 45px;" class="text-justify mb-3">MTs Ma’arif 1 Jombang berdiri sejak tahun 1994 di bawah naungan Yayasan Perkumpulan Nahdlatul Ulama (NU), dengan legalitas Kemenkumham Nomor AHU-119.AH.01.08 Tahun 2013 dan Izin Operasional MTsS/17.0044/2016 (Nomor 1405 Tahun 2016). Madrasah kami beralamat di Kauman Utara Gg. I/09, Jombang.</p>
-                                    <p style="text-indent: 45px;" class="text-justify mb-5">Fokus kegiatan kami berpusat pada penumbuhkembangan sikap, perilaku, serta amaliah keagamaan Islam Aswaja. Kami berkomitmen memacu semangat belajar siswa, memfasilitasi pengembangan bakat dan minat, serta menerapkan manajemen partisipatif yang melibatkan seluruh warga madrasah, komite, dan para pemangku kepentingan (stakeholders). Melalui sinergi ini, kami optimistis mewujudkan madrasah sebagai lembaga pendidikan yang unggul dan tepercaya di tengah masyarakat.</p>
-                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                        <img src="web/img/profil.jpg" alt="Profil MTs Ma'arif 1 Jombang"
-                                             onerror="this.onerror=null;this.src='https://placehold.co/640x360/00722D/ffffff?text=Profil+MTs+Maarif+1';"
-                                             class="w-full h-60 object-cover rounded-xl border border-slate-200">
-                                        <iframe src="https://www.youtube.com/embed/TqaSr7kt-wM" title="Profil Video MTs Ma'arif 1 Jombang"
-                                                class="w-full h-60 rounded-xl border border-slate-200" allowfullscreen loading="lazy"></iframe>
-                                    </div>
-                                </div>
-                                <!-- Tentang Kami End -->
-
-                                <!-- Visi Misi Start -->
-                                <div class="rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-sm">
-                                    <h5 class="text-maarif-700 font-display font-extrabold text-center text-base sm:text-lg tracking-wide uppercase">VISI MISI</h5>
-                                    <p class="text-slate-500 text-center text-xs sm:text-sm font-medium mt-0.5 mb-6">MTs MA'ARIF 1 JOMBANG</p>
-                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                                        <div>
-                                            <p class="text-maarif-700 font-bold text-base mb-2">VISI</p>
-                                            <hr class="border-slate-200 mb-3">
-                                            <ul class="list-disc pl-5 space-y-2 text-justify">
-                                                <li>Terjaminnya Pendidikan yang Berkualitas, Mantap dalam Iman dan Taqwa, Berilmu Pengetahuan dan Berbudi Pekerti Luhur serta Terampil dalam Seni dan Berdaya Saing</li>
-                                            </ul>
-                                        </div>
-                                        <div>
-                                            <p class="text-maarif-700 font-bold text-base mb-2">MISI</p>
-                                            <hr class="border-slate-200 mb-3">
-                                            <ul class="list-disc pl-5 space-y-1.5 text-justify">
-                                                <li>Memberikan kesempatan kepada masyarakat mendapatkan pendidikan</li>
-                                                <li>Mengembangkan potensi siswa melalui pendidikan yang islami bercirikan khas Ahlusunnah wal jama’ah</li>
-                                                <li>Meningkatkan peran serta masyarakat dan manajemen berbasis madrasah</li>
-                                                <li>Meningkatkan kelayaan, profesionalisme dan kesejahteraan tenaga pendidikan</li>
-                                                <li>Meningkatkan sarana dan prasarana pendidikan</li>
-                                                <li>Meningkatkan kepedulian kepada siswa</li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- Visi Misi End -->
-                            </div>
-                        `
+                        id: 'ppdb',
+                        label: 'SPMB',
+                        icon: 'fas fa-user-plus',
+                        ppdbData: {
+                            badge: 'Tahun Ajaran 2027/2028',
+                            heading: 'SISTEM PENERIMAAN MURID BARU (SPMB)',
+                            institution: "MTs MA'ARIF 1 JOMBANG",
+                            deadline: 'Dibuka s.d. 10 Juli 2027',
+                            paragraphs: [
+                                "MTs Ma'arif 1 Jombang secara resmi membuka Sistem Penerimaan Murid Baru (SPMB) untuk Tahun Ajaran 2027/2028. Berdasarkan rilis resmi dari pihak panitia, kesempatan emas untuk bergabung menjadi bagian dari madrasah ini dibuka sampai dengan tanggal 10 Juli 2027 mendatang.",
+                                "Untuk mempermudah proses administrasi di era digital, pihak sekolah menerapkan sistem pendaftaran ganda. Calon wali murid yang memiliki keterbatasan waktu dapat memanfaatkan fasilitas pendaftaran secara online (daring). Sementara itu, bagi masyarakat yang ingin berkonsultasi langsung atau mengalami kendala jaringan, panitia tetap melayani pendaftaran secara offline (luring) dengan menerapkan pelayanan ramah di lokasi madrasah."
+                            ],
+                            offline: {
+                                title: 'Pendaftaran Offline (Luring)',
+                                steps: [
+                                    "Calon murid baru datang langsung ke Tempat Pendaftaran (kantor MTs Ma'arif 1 Jombang) pada hari Senin - Sabtu mulai jam 07.30 - 11.00 WIB (hari Ahad dan hari Besar libur).",
+                                    'Mengisi formulir pendaftaran dari panitia dan melampirkan berkas fotocopy Ijazah, Surat Keterangan Lulus (SKL), NISN, KK, Akta Kelahiran dan KTP Orang Tua (Ijazah bisa menyusul).',
+                                    'Download Formulir SPMB <a href="web/pdf/Formulir2026MTs.pdf" target="_blank" rel="noopener noreferrer" class="font-semibold text-maarif-700 hover:underline">(klik disini)</a>.'
+                                ]
+                            },
+                            online: {
+                                title: 'Pendaftaran Online (Daring)',
+                                steps: [
+                                    'Calon murid baru dapat langsung mengisi formulir pendaftaran secara daring (online).',
+                                    'Isi seluruh kolom formulir secara lengkap dan benar sesuai dengan dokumen data diri yang dimiliki.',
+                                    'Seluruh berkas persyaratan berupa fotocopy Ijazah, Surat Keterangan Lulus (SKL), NISN, KK, Akta Kelahiran dan KTP Orang Tua (Ijazah bisa menyusul) wajib diserahkan langsung pada saat Daftar Ulang.',
+                                    'Jika terdapat hal yang kurang jelas, silakan menghubungi Panitia SPMB: Pak Rohman <a href="https://api.whatsapp.com/send?phone=6285730007003&text=Assalamu%27alaikum+Wr.+Wb%0ASaya+ingin+bertanya+tentang+Pendaftaran+Murid+Baru+MTs+Ma%27arif+1+Jombang,+apakah+masih+dibuka%3F" target="_blank" rel="noopener noreferrer" class="font-semibold text-maarif-700 hover:underline">(0857-3000-7003)</a> atau Pak Ati\' <a href="https://api.whatsapp.com/send?phone=6285748408728&text=Assalamu%27alaikum+Wr.+Wb%0ASaya+ingin+bertanya+tentang+Pendaftaran+Murid+Baru+MTs+Ma%27arif+1+Jombang,+apakah+masih+dibuka%3F" target="_blank" rel="noopener noreferrer" class="font-semibold text-maarif-700 hover:underline">(0857-4840-8728)</a>.',
+                                    'Formulir SPMB Online <a href="https://forms.gle/4qEaFNyEHkAZBRLA6" target="_blank" rel="noopener noreferrer" class="font-semibold text-maarif-700 hover:underline">(klik disini)</a>.'
+                                ]
+                            }
+                        }
                     },
                     {
                         id: 'testimoni',
                         label: 'Testimoni',
                         icon: 'fas fa-comments',
-                        title: 'Testimoni - MTs Ma\'arif 1 Jombang',
                         testimonialsData: {
                             badge: 'Suara Alumni',
                             heading: 'PESAN & KESAN ALUMNI',
                             institution: "MTs MA'ARIF 1 JOMBANG",
                             noteLabel: 'Jejak Alumni',
-                            items: SHARED_DATA.defaultTestimonials
-                        },
-                        content: ''
-                    },
-                    {
-                        id: 'ppdb',
-                        label: 'PPDB',
-                        icon: 'fas fa-user-plus',
-                        title: 'PPDB - MTs Ma\'arif 1 Jombang',
-                        ppdbData: {
-                            badge: 'Tahun Pelajaran 2026/2027',
-                            heading: 'PENERIMAAN PESERTA DIDIK BARU (PPDB)',
-                            institution: "MTs MA'ARIF 1 JOMBANG",
-                            deadline: 'Dibuka s.d. 12 Juli 2026',
-                            paragraphs: [
-                                "MTs Ma'arif 1 Jombang secara resmi membuka Penerimaan Peserta Didik Baru (PPDB) untuk Tahun Pelajaran 2026/2027. Berdasarkan rilis resmi dari pihak panitia, kesempatan emas untuk bergabung menjadi bagian dari madrasah ini dibuka sampai dengan tanggal 12 Juli 2026 mendatang.",
-                                "Untuk mempermudah proses administrasi di era digital, pihak sekolah menerapkan sistem pendaftaran ganda. Calon wali murid yang memiliki keterbatasan waktu dapat memanfaatkan fasilitas pendaftaran secara online (daring). Sementara itu, bagi masyarakat yang ingin berkonsultasi langsung atau mengalami kendala jaringan, panitia tetap melayani pendaftaran secara offline (luring) dengan menerapkan pelayanan ramah di lokasi madrasah."
-                            ],
-                            offline: {
-                                title: 'Pendaftaran Offline (Luring)',
-                                subtitle: 'Datang langsung ke kantor madrasah',
-                                steps: [
-                                    "Calon peserta didik baru datang langsung ke Tempat Pendaftaran (kantor MTs Ma'arif 1 Jombang) pada hari Senin - Sabtu mulai jam 07.30 - 11.00 WIB (hari Ahad dan hari Besar libur).",
-                                    'Mengisi formulir pendaftaran dari panitia dan melampirkan berkas fotocopy Ijazah, Surat Keterangan Lulus (SKL), NISN, KK, Akta Kelahiran dan KTP Orang Tua (Ijazah bisa menyusul).',
-                                    'Download Formulir PPDB <a href="web/pdf/Formulir2026MTs.pdf" target="_blank" rel="noopener noreferrer" class="font-semibold text-maarif-700 hover:underline">(klik disini)</a>.'
-                                ]
-                            },
-                            online: {
-                                title: 'Pendaftaran Online (Daring)',
-                                subtitle: 'Daftar praktis dari rumah',
-                                steps: [
-                                    'Calon peserta didik baru dapat langsung mengisi formulir pendaftaran secara daring (online).',
-                                    'Isi seluruh kolom formulir secara lengkap dan benar sesuai dengan dokumen data diri yang dimiliki.',
-                                    'Seluruh berkas persyaratan berupa fotocopy Ijazah, Surat Keterangan Lulus (SKL), NISN, KK, Akta Kelahiran dan KTP Orang Tua (Ijazah bisa menyusul) wajib diserahkan langsung pada saat Daftar Ulang.',
-                                    'Jika terdapat hal yang kurang jelas, silakan menghubungi Panitia PPDB: Pak Rohman <a href="https://api.whatsapp.com/send?phone=6285730007003&text=Assalamu%27alaikum+Wr.+Wb%0ASaya+ingin+bertanya+tentang+Pendaftaran+Siswa+Baru+MTs+Ma%27arif+1+Jombang,+apakah+masih+dibuka%3F" target="_blank" rel="noopener noreferrer" class="font-semibold text-maarif-700 hover:underline">(0857-3000-7003)</a> atau Pak Ati\' <a href="https://api.whatsapp.com/send?phone=6285748408728&text=Assalamu%27alaikum+Wr.+Wb%0ASaya+ingin+bertanya+tentang+Pendaftaran+Siswa+Baru+MTs+Ma%27arif+1+Jombang,+apakah+masih+dibuka%3F" target="_blank" rel="noopener noreferrer" class="font-semibold text-maarif-700 hover:underline">(0857-4840-8728)</a>.',
-                                    'Formulir PPDB Online <a href="https://forms.gle/4qEaFNyEHkAZBRLA6" target="_blank" rel="noopener noreferrer" class="font-semibold text-maarif-700 hover:underline">(klik disini)</a>.'
-                                ]
-                            },
-                            actions: []
-                        },
-                        content: ''
+                            items: DEFAULT_TESTIMONIALS
+                        }
                     },
                     {
                         id: 'portal-app',
                         label: 'Portal App',
                         icon: 'fas fa-th-large',
-                        title: 'Portal App - MTs Ma\'arif 1 Jombang',
                         portalAppData: {
                             badge: 'Layanan Digital',
                             heading: 'PORTAL APLIKASI',
@@ -718,8 +635,7 @@
                                     ]
                                 }
                             ]
-                        },
-                        content: ''
+                        }
                     }
                 ]
             },
@@ -732,107 +648,77 @@
                 phonesHtml: SHARED_DATA.contactMa,
                 pdfLinks: SHARED_DATA.pdfLinks.filter(link => link.label.includes('MA')),
                 onlineFormLinks: SHARED_DATA.onlineFormLinks.filter(link => link.label.includes('MA')),
-                heroBadge: "PC LP Ma'arif NU Jombang",
                 heroSubtitle: '<span class="block text-base sm:text-2xl font-semibold">Selamat Datang di</span>Website',
                 heroTitle: "MA MA'ARIF 1 JOMBANG",
-                ctaMtsLabel: 'Website MTs',
-                ctaMtsTarget: 'mts',
-                ctaMaLabel: 'Website MA',
-                ctaMaTarget: 'ma',
                 galleryLabel: 'Galeri & Dokumentasi',
                 galleryTitle: 'KEGIATAN² MADRASAH',
-                // 4 tombol sub-tab di banner MA (isi content dapat diganti dengan teks/HTML sesuai kebutuhan)
+                aboutData: {
+                    badge: 'Profil Madrasah',
+                    heading: 'TENTANG KAMI',
+                    institution: "MA MA'ARIF 1 JOMBANG",
+                    paragraphs: [
+                        "MA Ma’arif 1 Jombang berada di bawah naungan Yayasan Perkumpulan Nahdlatul Ulama (NU) dan beralamat di Kauman Utara Gg. I/09, Jombang. Madrasah kami berkomitmen menyelenggarakan pendidikan menengah atas yang memadukan nilai keislaman Ahlusunnah wal Jama’ah dengan penguasaan ilmu pengetahuan dan keterampilan.",
+                        "Fokus kegiatan kami berpusat pada penumbuhkembangan sikap, perilaku, serta amaliah keagamaan Islam Aswaja. Kami berkomitmen memacu semangat belajar siswa, memfasilitasi pengembangan bakat dan minat, serta menerapkan manajemen partisipatif yang melibatkan seluruh warga madrasah, komite, dan para pemangku kepentingan (stakeholders)."
+                    ],
+                    profileImg: 'web/img/profil.jpg',
+                    profileFallback: 'https://placehold.co/640x360/005a23/ffffff?text=Profil+MA+Maarif+1',
+                    videoUrl: 'https://www.youtube.com/embed/TqaSr7kt-wM',
+                    highlights: [
+                        { icon: 'fas fa-mosque', label: 'Berhaluan Aswaja', desc: 'Pembiasaan ibadah & akhlak NU' },
+                        { icon: 'fas fa-users', label: 'Partisipatif', desc: 'Sinergi komite & warga madrasah' },
+                        { icon: 'fas fa-award', label: 'Berdaya Saing', desc: 'Akademik, seni & keterampilan' }
+                    ]
+                },
                 subTabs: [
                     {
-                        id: 'tentang-kami',
-                        label: 'Tentang Kami',
-                        icon: 'fas fa-info-circle',
-                        title: 'Tentang Kami - MA Ma\'arif 1 Jombang',
-                        aboutData: {
-                            badge: 'Profil Madrasah',
-                            heading: 'TENTANG KAMI',
+                        id: 'ppdb',
+                        label: 'SPMB',
+                        icon: 'fas fa-user-plus',
+                        ppdbData: {
+                            badge: 'Tahun Ajaran 2027/2028',
+                            heading: 'SISTEM PENERIMAAN MURID BARU (SPMB)',
                             institution: "MA MA'ARIF 1 JOMBANG",
+                            deadline: 'Dibuka s.d. 10 Juli 2027',
                             paragraphs: [
-                                "MA Ma’arif 1 Jombang berada di bawah naungan Yayasan Perkumpulan Nahdlatul Ulama (NU) dan beralamat di Kauman Utara Gg. I/09, Jombang. Madrasah kami berkomitmen menyelenggarakan pendidikan menengah atas yang memadukan nilai keislaman Ahlusunnah wal Jama’ah dengan penguasaan ilmu pengetahuan dan keterampilan.",
-                                "Fokus kegiatan kami berpusat pada penumbuhkembangan sikap, perilaku, serta amaliah keagamaan Islam Aswaja. Kami berkomitmen memacu semangat belajar siswa, memfasilitasi pengembangan bakat dan minat, serta menerapkan manajemen partisipatif yang melibatkan seluruh warga madrasah, komite, dan para pemangku kepentingan (stakeholders)."
+                                "MA Ma'arif 1 Jombang secara resmi membuka Sistem Penerimaan Murid Baru (SPMB) untuk Tahun Ajaran 2027/2028. Berdasarkan rilis resmi dari pihak panitia, kesempatan emas untuk bergabung menjadi bagian dari madrasah ini dibuka sampai dengan tanggal 10 Juli 2027 mendatang.",
+                                "Untuk mempermudah proses administrasi di era digital, pihak sekolah menerapkan sistem pendaftaran ganda. Calon wali murid yang memiliki keterbatasan waktu dapat memanfaatkan fasilitas pendaftaran secara online (daring). Sementara itu, bagi masyarakat yang ingin berkonsultasi langsung atau mengalami kendala jaringan, panitia tetap melayani pendaftaran secara offline (luring) dengan menerapkan pelayanan ramah di lokasi madrasah."
                             ],
-                            profileImg: 'web/img/profil.jpg',
-                            profileFallback: 'https://placehold.co/640x360/005a23/ffffff?text=Profil+MA+Maarif+1',
-                            videoUrl: 'https://www.youtube.com/embed/TqaSr7kt-wM',
-                            highlights: [
-                                { icon: 'fas fa-mosque', label: 'Berhaluan Aswaja', desc: 'Pembiasaan ibadah & akhlak NU' },
-                                { icon: 'fas fa-users', label: 'Partisipatif', desc: 'Sinergi komite & warga madrasah' },
-                                { icon: 'fas fa-award', label: 'Berdaya Saing', desc: 'Akademik, seni & keterampilan' }
-                            ],
-                            visi: 'Terjaminnya Pendidikan yang Berkualitas, Mantap dalam Iman dan Taqwa, Berilmu Pengetahuan dan Berbudi Pekerti Luhur serta Terampil dalam Seni dan Berdaya Saing',
-                            misi: [
-                                'Memberikan kesempatan kepada masyarakat mendapatkan pendidikan',
-                                'Mengembangkan potensi siswa melalui pendidikan yang islami bercirikan khas Ahlusunnah wal jama’ah',
-                                'Meningkatkan peran serta masyarakat dan manajemen berbasis madrasah',
-                                'Meningkatkan kelayaan, profesionalisme dan kesejahteraan tenaga pendidikan',
-                                'Meningkatkan sarana dan prasarana pendidikan',
-                                'Meningkatkan kepedulian kepada siswa'
-                            ]
-                        },
-                        content: ''
+                            offline: {
+                                title: 'Pendaftaran Offline (Luring)',
+                                steps: [
+                                    "Calon murid baru datang langsung ke Tempat Pendaftaran (kantor MA Ma'arif 1 Jombang) pada hari Senin - Sabtu mulai jam 07.30 - 11.00 WIB (hari Ahad dan hari Besar libur).",
+                                    'Mengisi formulir pendaftaran dari panitia dan melampirkan berkas fotocopy Ijazah, Surat Keterangan Lulus (SKL), NISN, KK, Akta Kelahiran dan KTP Orang Tua (Ijazah bisa menyusul).',
+                                    'Download Formulir SPMB <a href="web/pdf/Formulir2026MA.pdf" target="_blank" rel="noopener noreferrer" class="font-semibold text-maarif-700 hover:underline">(klik disini)</a>.'
+                                ]
+                            },
+                            online: {
+                                title: 'Pendaftaran Online (Daring)',
+                                steps: [
+                                    'Calon murid baru dapat langsung mengisi formulir pendaftaran secara daring (online).',
+                                    'Isi seluruh kolom formulir secara lengkap dan benar sesuai dengan dokumen data diri yang dimiliki.',
+                                    'Seluruh berkas persyaratan berupa fotocopy Ijazah, Surat Keterangan Lulus (SKL), NISN, KK, Akta Kelahiran dan KTP Orang Tua (Ijazah bisa menyusul) wajib diserahkan langsung pada saat Daftar Ulang.',
+                                    'Jika terdapat hal yang kurang jelas, silakan menghubungi Panitia SPMB MA: Masrul Rijal <a href="https://wa.me/6285706728813?text=Assalamu%27alaikum+Wr.+Wb%0ASaya+ingin+bertanya+tentang+Pendaftaran+Murid+Baru+MA+Ma%27arif+1+Jombang,+apakah+masih+dibuka%3F" target="_blank" rel="noopener noreferrer" class="font-semibold text-maarif-700 hover:underline">(0857-0672-8813)</a>.',
+                                    'Formulir SPMB Online <a href="https://docs.google.com/forms/d/e/1FAIpQLSceEdy0WKY9eyfPoRAJklddUqVB3KsIvTVk6zlglJDISZQgkA/viewform" target="_blank" rel="noopener noreferrer" class="font-semibold text-maarif-700 hover:underline">(klik disini)</a>.'
+                                ]
+                            }
+                        }
                     },
                     {
                         id: 'testimoni',
                         label: 'Testimoni',
                         icon: 'fas fa-comments',
-                        title: 'Testimoni - MA Ma\'arif 1 Jombang',
                         testimonialsData: {
                             badge: 'Suara Alumni',
                             heading: 'PESAN & KESAN ALUMNI',
                             institution: "MA MA'ARIF 1 JOMBANG",
                             noteLabel: 'Jejak Alumni',
-                            items: SHARED_DATA.defaultTestimonials
-                        },
-                        content: ''
-                    },
-                    {
-                        id: 'ppdb',
-                        label: 'PPDB',
-                        icon: 'fas fa-user-plus',
-                        title: 'PPDB - MA Ma\'arif 1 Jombang',
-                        ppdbData: {
-                            badge: 'Tahun Pelajaran 2026/2027',
-                            heading: 'PENERIMAAN PESERTA DIDIK BARU (PPDB)',
-                            institution: "MA MA'ARIF 1 JOMBANG",
-                            deadline: 'Dibuka s.d. 12 Juli 2026',
-                            paragraphs: [
-                                "MA Ma'arif 1 Jombang secara resmi membuka Penerimaan Peserta Didik Baru (PPDB) untuk Tahun Pelajaran 2026/2027. Berdasarkan rilis resmi dari pihak panitia, kesempatan emas untuk bergabung menjadi bagian dari madrasah ini dibuka sampai dengan tanggal 12 Juli 2026 mendatang.",
-                                "Untuk mempermudah proses administrasi di era digital, pihak sekolah menerapkan sistem pendaftaran ganda. Calon wali murid yang memiliki keterbatasan waktu dapat memanfaatkan fasilitas pendaftaran secara online (daring). Sementara itu, bagi masyarakat yang ingin berkonsultasi langsung atau mengalami kendala jaringan, panitia tetap melayani pendaftaran secara offline (luring) dengan menerapkan pelayanan ramah di lokasi madrasah."
-                            ],
-                            offline: {
-                                title: 'Pendaftaran Offline (Luring)',
-                                subtitle: 'Datang langsung ke kantor madrasah',
-                                steps: [
-                                    "Calon peserta didik baru datang langsung ke Tempat Pendaftaran (kantor MA Ma'arif 1 Jombang) pada hari Senin - Sabtu mulai jam 07.30 - 11.00 WIB (hari Ahad dan hari Besar libur).",
-                                    'Mengisi formulir pendaftaran dari panitia dan melampirkan berkas fotocopy Ijazah, Surat Keterangan Lulus (SKL), NISN, KK, Akta Kelahiran dan KTP Orang Tua (Ijazah bisa menyusul).',
-                                    'Download Formulir PPDB <a href="web/pdf/Formulir2026MA.pdf" target="_blank" rel="noopener noreferrer" class="font-semibold text-maarif-700 hover:underline">(klik disini)</a>.'
-                                ]
-                            },
-                            online: {
-                                title: 'Pendaftaran Online (Daring)',
-                                subtitle: 'Daftar praktis dari rumah',
-                                steps: [
-                                    'Calon peserta didik baru dapat langsung mengisi formulir pendaftaran secara daring (online).',
-                                    'Isi seluruh kolom formulir secara lengkap dan benar sesuai dengan dokumen data diri yang dimiliki.',
-                                    'Seluruh berkas persyaratan berupa fotocopy Ijazah, Surat Keterangan Lulus (SKL), NISN, KK, Akta Kelahiran dan KTP Orang Tua (Ijazah bisa menyusul) wajib diserahkan langsung pada saat Daftar Ulang.',
-                                    'Jika terdapat hal yang kurang jelas, silakan menghubungi Panitia PPDB MA: Masrul Rijal <a href="https://wa.me/6285706728813?text=Assalamu%27alaikum+Wr.+Wb%0ASaya+ingin+bertanya+tentang+Pendaftaran+Siswa+Baru+MA+Ma%27arif+1+Jombang,+apakah+masih+dibuka%3F" target="_blank" rel="noopener noreferrer" class="font-semibold text-maarif-700 hover:underline">(0857-0672-8813)</a>.',
-                                    'Formulir PPDB Online <a href="https://docs.google.com/forms/d/e/1FAIpQLSceEdy0WKY9eyfPoRAJklddUqVB3KsIvTVk6zlglJDISZQgkA/viewform" target="_blank" rel="noopener noreferrer" class="font-semibold text-maarif-700 hover:underline">(klik disini)</a>.'
-                                ]
-                            },
-                            actions: []
-                        },
-                        content: ''
+                            items: DEFAULT_TESTIMONIALS
+                        }
                     },
                     {
                         id: 'portal-app',
                         label: 'Portal App',
                         icon: 'fas fa-th-large',
-                        title: 'Portal App - MA Ma\'arif 1 Jombang',
                         portalAppData: {
                             badge: 'Layanan Digital',
                             heading: 'PORTAL APLIKASI',
@@ -861,54 +747,15 @@
                                     ]
                                 }
                             ]
-                        },
-                        content: ''
+                        }
                     }
                 ]
             }
         };
 
-        // Sisipkan data profil modern untuk sub-tab Tentang Kami pada MTs
-        if (TAB_CONTENT_CONFIG.mts && Array.isArray(TAB_CONTENT_CONFIG.mts.subTabs)) {
-            const mtsAbout = TAB_CONTENT_CONFIG.mts.subTabs.find(t => t.id === 'tentang-kami');
-            if (mtsAbout) {
-                mtsAbout.aboutData = {
-                    badge: 'Profil Madrasah',
-                    heading: 'TENTANG KAMI',
-                    institution: "MTs MA'ARIF 1 JOMBANG",
-                    paragraphs: [
-                        "MTs Ma’arif 1 Jombang berdiri sejak tahun 1994 di bawah naungan Yayasan Perkumpulan Nahdlatul Ulama (NU), dengan legalitas Kemenkumham Nomor AHU-119.AH.01.08 Tahun 2013 dan Izin Operasional MTsS/17.0044/2016 (Nomor 1405 Tahun 2016). Madrasah kami beralamat di Kauman Utara Gg. I/09, Jombang.",
-                        "Fokus kegiatan kami berpusat pada penumbuhkembangan sikap, perilaku, serta amaliah keagamaan Islam Aswaja. Kami berkomitmen memacu semangat belajar siswa, memfasilitasi pengembangan bakat dan minat, serta menerapkan manajemen partisipatif yang melibatkan seluruh warga madrasah, komite, dan para pemangku kepentingan (stakeholders). Melalui sinergi ini, kami optimistis mewujudkan madrasah sebagai lembaga pendidikan yang unggul dan tepercaya di tengah masyarakat."
-                    ],
-                    profileImg: 'web/img/profil.jpg',
-                    profileFallback: 'https://placehold.co/640x360/00722D/ffffff?text=Profil+MTs+Maarif+1',
-                    videoUrl: 'https://www.youtube.com/embed/TqaSr7kt-wM',
-                    highlights: [
-                        { icon: 'fas fa-calendar-check', label: 'Berdiri 1994', desc: 'Legalitas Kemenkumham & Izin Operasional' },
-                        { icon: 'fas fa-mosque', label: 'Islam Aswaja', desc: 'Amaliah keagamaan & karakter NU' },
-                        { icon: 'fas fa-handshake', label: 'Kolaboratif', desc: 'Manajemen partisipatif madrasah' }
-                    ],
-                    visi: 'Terjaminnya Pendidikan yang Berkualitas, Mantap dalam Iman dan Taqwa, Berilmu Pengetahuan dan Berbudi Pekerti Luhur serta Terampil dalam Seni dan Berdaya Saing',
-                    misi: [
-                        'Memberikan kesempatan kepada masyarakat mendapatkan pendidikan',
-                        'Mengembangkan potensi siswa melalui pendidikan yang islami bercirikan khas Ahlusunnah wal jama’ah',
-                        'Meningkatkan peran serta masyarakat dan manajemen berbasis madrasah',
-                        'Meningkatkan kelayaan, profesionalisme dan kesejahteraan tenaga pendidikan',
-                        'Meningkatkan sarana dan prasarana pendidikan',
-                        'Meningkatkan kepedulian kepada siswa'
-                    ]
-                };
-            }
-        }
-
-        // State tab aktif saat ini untuk sinkronisasi menu header mobile
         let currentActiveTab = 'portal';
         let currentActiveSubTab = null;
 
-        /**
-         * Membuka / menutup menu dropdown header khusus tampilan HP.
-         * @param {boolean} [forceState] - opsional, true untuk buka, false untuk tutup
-         */
         function toggleMobileHeaderMenu(forceState) {
             const menu = document.getElementById('mobile-header-menu');
             const toggleBtn = document.getElementById('mobile-menu-toggle');
@@ -931,12 +778,6 @@
             }
         }
 
-        /**
-         * Merender isi tombol-tombol menu dropdown header HP dengan gaya bar hijau modern & elegan.
-         * Saat di tab Portal menampilkan navigasi utama; saat di MTs/MA menampilkan 4 sub-tab aktif.
-         * @param {string} tabName - 'portal' | 'mts' | 'ma'
-         * @param {string|null} activeSubTabId - id sub-tab aktif jika ada
-         */
         function renderMobileHeaderMenu(tabName = 'portal', activeSubTabId = null) {
             const container = document.getElementById('mobile-header-menu-inner');
             if (!container) return;
@@ -944,239 +785,156 @@
             const config = TAB_CONTENT_CONFIG[tabName];
             const hasSubTabs = config && Array.isArray(config.subTabs) && config.subTabs.length > 0;
 
-            if (hasSubTabs) {
-                container.innerHTML = config.subTabs.map(subTab => {
-                    const isActive = subTab.id === activeSubTabId;
-                    const activeRing = isActive
-                        ? 'ring-2 ring-gold-400/90 bg-maarif-800'
-                        : 'bg-gradient-to-r from-maarif-700 to-maarif-600 hover:from-maarif-800 hover:to-maarif-700';
-
-                    return `
-                        <button type="button"
-                                onclick="selectSubTab('${tabName}', '${subTab.id}'); toggleMobileHeaderMenu(false);"
-                                class="w-full px-4 py-3 rounded-xl ${activeRing} text-white font-display font-semibold text-sm shadow-sm flex items-center justify-between transition-all duration-200 active:scale-[0.98]">
-                            <span class="flex items-center gap-3">
-                                <span class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
-                                    <i class="${subTab.icon} text-xs text-emerald-50"></i>
-                                </span>
-                                <span>${subTab.label}</span>
-                            </span>
-                            <i class="fas fa-chevron-right text-xs text-white/70"></i>
-                        </button>
-                    `;
-                }).join('');
-            } else {
-                const portalItems = [
-                    { id: 'portal', label: 'Beranda', icon: 'fas fa-home' },
-                    { id: 'mts', label: 'Website MTs', icon: 'fas fa-school' },
-                    { id: 'ma', label: 'Website MA', icon: 'fas fa-graduation-cap' }
+            const items = hasSubTabs
+                ? config.subTabs.map(subTab => ({
+                    id: subTab.id,
+                    label: subTab.label,
+                    icon: subTab.icon,
+                    active: subTab.id === activeSubTabId,
+                    action: `selectSubTab('${tabName}', '${subTab.id}'); toggleMobileHeaderMenu(false);`
+                }))
+                : [
+                    { id: 'portal', label: 'Beranda', icon: 'fas fa-home', active: tabName === 'portal', action: "switchTab('portal'); toggleMobileHeaderMenu(false);" },
+                    { id: 'mts', label: 'Website MTs', icon: 'fas fa-school', active: tabName === 'mts', action: "switchTab('mts'); toggleMobileHeaderMenu(false);" },
+                    { id: 'ma', label: 'Website MA', icon: 'fas fa-graduation-cap', active: tabName === 'ma', action: "switchTab('ma'); toggleMobileHeaderMenu(false);" }
                 ];
-                container.innerHTML = portalItems.map(item => {
-                    const isActive = item.id === tabName;
-                    const activeRing = isActive
-                        ? 'ring-2 ring-gold-400/90 bg-maarif-800'
-                        : 'bg-gradient-to-r from-maarif-700 to-maarif-600 hover:from-maarif-800 hover:to-maarif-700';
 
-                    return `
-                        <button type="button"
-                                onclick="switchTab('${item.id}'); toggleMobileHeaderMenu(false);"
-                                class="w-full px-4 py-3 rounded-xl ${activeRing} text-white font-display font-semibold text-sm shadow-sm flex items-center justify-between transition-all duration-200 active:scale-[0.98]">
-                            <span class="flex items-center gap-3">
-                                <span class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
-                                    <i class="${item.icon} text-xs text-emerald-50"></i>
-                                </span>
-                                <span>${item.label}</span>
+            container.innerHTML = items.map(item => {
+                const activeRing = item.active
+                    ? 'ring-2 ring-gold-400/90 bg-maarif-800'
+                    : 'bg-gradient-to-r from-maarif-700 to-maarif-600 hover:from-maarif-800 hover:to-maarif-700';
+
+                return `
+                    <button type="button"
+                            onclick="${item.action}"
+                            class="w-full px-4 py-3 rounded-xl ${activeRing} text-white font-display font-semibold text-sm shadow-sm flex items-center justify-between transition-all duration-200 active:scale-[0.98]">
+                        <span class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
+                                <i class="${item.icon} text-xs text-emerald-50"></i>
                             </span>
-                            <i class="fas fa-chevron-right text-xs text-white/70"></i>
-                        </button>
-                    `;
-                }).join('');
-            }
+                            <span>${item.label}</span>
+                        </span>
+                        <i class="fas fa-chevron-right text-xs text-white/70"></i>
+                    </button>
+                `;
+            }).join('');
         }
 
-        /**
-         * Merender tampilan elegan (gaya editorial magazine & hairline) untuk sub-tab Tentang Kami dari aboutData.
-         */
-        function buildAboutUsHtml(data) {
-            if (!data) return '';
-
-            const paragraphsHtml = (data.paragraphs || [])
-                .map((text, idx) => {
-                    if (idx === 0) {
-                        const match = text.match(/^(MTs|MA)\s+([\s\S]*)$/);
-                        if (match) {
-                            const [, prefix, rest] = match;
-                            return `
-                                <p class="text-slate-600 text-sm sm:text-[15px] leading-[1.85] text-justify">
-                                    <span class="inline-flex items-center px-2.5 py-0.5 mr-2 rounded-lg bg-maarif-800 text-white font-display font-bold text-xs tracking-wide align-baseline shadow-xs">${prefix}</span>${rest}
-                                </p>
-                            `;
-                        }
+        function formatInstitutionParagraphs(paragraphs = []) {
+            return paragraphs.map((text, idx) => {
+                if (idx === 0) {
+                    const match = text.match(/^(MTs|MA)\s+([\s\S]*)$/);
+                    if (match) {
+                        return `
+                            <p class="text-slate-600 text-sm sm:text-[15px] leading-[1.85] text-justify">
+                                <span class="inline-flex items-center px-2.5 py-0.5 mr-2 rounded-lg bg-maarif-800 text-white font-display font-bold text-xs tracking-wide align-baseline shadow-xs">${match[1]}</span>${match[2]}
+                            </p>
+                        `;
                     }
-                    return `
-                        <p class="text-slate-600 text-sm sm:text-[15px] leading-[1.85] text-justify">
-                            ${text}
-                        </p>
-                    `;
-                })
-                .join('');
+                }
+                return `<p class="text-slate-600 text-sm sm:text-[15px] leading-[1.85] text-justify">${text}</p>`;
+            }).join('');
+        }
 
-            const highlightsHtml = (data.highlights || [])
-                .map(item => `
-                    <div class="rounded-2xl bg-slate-50/80 border border-slate-200/70 px-4 py-3.5 hover:bg-white hover:border-maarif-700/30 transition-all">
-                        <div class="flex items-center gap-2.5 text-maarif-800 mb-1">
-                            <i class="${item.icon} text-xs text-gold-500"></i>
-                            <p class="font-display font-bold text-xs sm:text-sm tracking-tight text-slate-900">${item.label}</p>
-                        </div>
-                        <p class="text-slate-500 text-[11px] sm:text-xs leading-relaxed">${item.desc}</p>
-                    </div>
-                `)
-                .join('');
-
-            const misiHtml = (data.misi || [])
-                .map((item, idx) => `
-                    <li class="flex items-start gap-3.5 py-3 border-b border-slate-100 last:border-b-0">
-                        <span class="font-display font-extrabold text-xs text-maarif-700/75 tracking-wider pt-0.5 shrink-0 w-6">
-                            ${String(idx + 1).padStart(2, '0')}
-                        </span>
-                        <span class="text-slate-700 text-xs sm:text-sm leading-relaxed">${item}</span>
-                    </li>
-                `)
-                .join('');
-
+        function buildMastheadHtml({ badge, heading, institution, metaIcon, metaText, extraHtml = '' }) {
             return `
-                <div class="space-y-6">
-                    <!-- Masthead Elegan + Profil -->
-                    <div class="rounded-3xl border border-slate-200/80 bg-white overflow-hidden shadow-sm">
-                        <div class="relative px-6 sm:px-9 py-7 bg-gradient-to-br from-maarif-900 via-maarif-800 to-slate-900 text-white">
-                            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-                                <div class="space-y-2">
-                                    <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-400">
-                                        <span class="w-5 h-px bg-gold-400/80"></span>
-                                        <span>${data.badge || 'Profil Madrasah'}</span>
-                                    </div>
-                                    <h5 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight leading-none">
-                                        ${data.heading || 'TENTANG KAMI'}
-                                    </h5>
-                                    <p class="text-emerald-100/85 text-xs sm:text-sm font-medium tracking-wide">
-                                        ${data.institution || ''}
-                                    </p>
+                <div class="rounded-3xl border border-slate-200/80 bg-white overflow-hidden shadow-sm">
+                    <div class="relative px-6 sm:px-9 py-7 bg-gradient-to-br from-maarif-900 via-maarif-800 to-slate-900 text-white">
+                        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+                            <div class="space-y-2">
+                                <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-400">
+                                    <span class="w-5 h-px bg-gold-400/80"></span>
+                                    <span>${badge}</span>
                                 </div>
-                                <div class="inline-flex items-center gap-2 text-xs text-emerald-100/90 border border-white/15 bg-white/5 px-3.5 py-2 rounded-full self-start md:self-auto">
-                                    <i class="fas fa-location-dot text-gold-400"></i>
-                                    <span>Kauman Utara, Jombang</span>
-                                </div>
+                                <h5 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight leading-none">${heading}</h5>
+                                <p class="text-emerald-100/85 text-xs sm:text-sm font-medium tracking-wide">${institution}</p>
                             </div>
-                        </div>
-
-                        <div class="p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                            <!-- Kolom Narasi -->
-                            <div class="lg:col-span-7 space-y-5">
-                                <div class="space-y-4">
-                                    ${paragraphsHtml}
-                                </div>
-
-                                ${highlightsHtml ? `
-                                    <div class="pt-3 border-t border-slate-100">
-                                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                            ${highlightsHtml}
-                                        </div>
-                                    </div>
-                                ` : ''}
-                            </div>
-
-                            <!-- Kolom Media -->
-                            <div class="lg:col-span-5 space-y-4">
-                                <figure class="group rounded-2xl overflow-hidden border border-slate-200/80 bg-slate-50">
-                                    <div class="overflow-hidden">
-                                        <img src="${data.profileImg || 'web/img/profil.jpg'}" alt="${data.institution || 'Profil Madrasah'}"
-                                             onerror="this.onerror=null;this.src='${data.profileFallback || 'https://placehold.co/640x360/00722D/ffffff?text=Profil+Madrasah'}';"
-                                             class="w-full h-52 object-cover group-hover:scale-[1.03] transition-transform duration-500">
-                                    </div>
-                                    <figcaption class="px-4 py-2.5 text-[11px] font-medium text-slate-500 flex items-center justify-between bg-white">
-                                        <span>Dokumentasi Profil</span>
-                                        <span class="text-maarif-700 font-semibold">Galeri</span>
-                                    </figcaption>
-                                </figure>
-
-                                <figure class="rounded-2xl overflow-hidden border border-slate-200/80 bg-slate-950">
-                                    <iframe src="${data.videoUrl || 'https://www.youtube.com/embed/TqaSr7kt-wM'}"
-                                            title="Profil Video ${data.institution || 'Madrasah'}"
-                                            class="w-full h-52 block" allowfullscreen loading="lazy"></iframe>
-                                    <figcaption class="px-4 py-2.5 text-[11px] font-medium text-emerald-100/85 flex items-center justify-between bg-maarif-900">
-                                        <span>Video Profil Madrasah</span>
-                                        <i class="fab fa-youtube text-red-400 text-sm"></i>
-                                    </figcaption>
-                                </figure>
+                            <div class="inline-flex items-center gap-2 text-xs text-emerald-100/90 border border-white/15 bg-white/5 px-3.5 py-2 rounded-full self-start md:self-auto">
+                                <i class="${metaIcon} text-gold-400"></i>
+                                <span>${metaText}</span>
                             </div>
                         </div>
                     </div>
-
-                    <!-- Visi & Misi Elegan -->
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-                        <!-- Visi -->
-                        <div class="lg:col-span-5 rounded-3xl bg-gradient-to-b from-maarif-900 to-maarif-800 text-white p-7 sm:p-8 shadow-sm flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center justify-between mb-6">
-                                    <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-400">Visi Utama</span>
-                                    <i class="fas fa-quote-right text-white/25 text-xl"></i>
-                                </div>
-                                <blockquote class="font-display text-lg sm:text-xl font-semibold leading-relaxed text-white">
-                                    “${data.visi || ''}”
-                                </blockquote>
-                            </div>
-                            <div class="mt-8 pt-4 border-t border-white/15 text-xs text-emerald-100/80">
-                                ${data.institution || ''}
-                            </div>
-                        </div>
-
-                        <!-- Misi -->
-                        <div class="lg:col-span-7 rounded-3xl bg-white border border-slate-200/80 p-7 sm:p-8 shadow-sm">
-                            <div class="flex items-baseline justify-between gap-4 pb-4 mb-2 border-b border-slate-200/80">
-                                <div>
-                                    <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-maarif-700">Arah Langkah</span>
-                                    <h6 class="font-display font-extrabold text-xl text-slate-900 mt-0.5">Misi Madrasah</h6>
-                                </div>
-                                <span class="text-xs font-semibold text-slate-400">
-                                    ${(data.misi || []).length} Pilar
-                                </span>
-                            </div>
-                            <ol class="divide-y divide-slate-100">
-                                ${misiHtml}
-                            </ol>
-                        </div>
-                    </div>
+                    ${extraHtml}
                 </div>
             `;
         }
 
-        /**
-         * Merender tampilan testimoni alumni (gaya editorial magazine & hairline) dari testimonialsData.
-         */
-        function buildTestimonialsHtml(data) {
+        function buildAboutUsHtml(data) {
             if (!data) return '';
 
+            const highlightsHtml = (data.highlights || []).map(item => `
+                <div class="rounded-2xl bg-slate-50/80 border border-slate-200/70 px-4 py-3.5 hover:bg-white hover:border-maarif-700/30 transition-all">
+                    <div class="flex items-center gap-2.5 text-maarif-800 mb-1">
+                        <i class="${item.icon} text-xs text-gold-500"></i>
+                        <p class="font-display font-bold text-xs sm:text-sm tracking-tight text-slate-900">${item.label}</p>
+                    </div>
+                    <p class="text-slate-500 text-[11px] sm:text-xs leading-relaxed">${item.desc}</p>
+                </div>
+            `).join('');
+
+            const bodyHtml = `
+                <div class="p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="space-y-4">${formatInstitutionParagraphs(data.paragraphs)}</div>
+                        ${highlightsHtml ? `<div class="pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-3">${highlightsHtml}</div>` : ''}
+                    </div>
+                    <div class="lg:col-span-5 space-y-4">
+                        <figure class="group rounded-2xl overflow-hidden border border-slate-200/80 bg-slate-50">
+                            <div class="overflow-hidden">
+                                <img src="${data.profileImg}" alt="${data.institution}"
+                                     onerror="this.onerror=null;this.src='${data.profileFallback}';"
+                                     class="w-full h-52 object-cover group-hover:scale-[1.03] transition-transform duration-500">
+                            </div>
+                            <figcaption class="px-4 py-2.5 text-[11px] font-medium text-slate-500 flex items-center justify-between bg-white">
+                                <span>Dokumentasi Profil</span>
+                                <span class="text-maarif-700 font-semibold">Galeri</span>
+                            </figcaption>
+                        </figure>
+                        <figure class="rounded-2xl overflow-hidden border border-slate-200/80 bg-slate-950">
+                            <iframe src="${data.videoUrl}" title="Profil Video ${data.institution}"
+                                    class="w-full h-52 block" allowfullscreen loading="lazy"></iframe>
+                            <figcaption class="px-4 py-2.5 text-[11px] font-medium text-emerald-100/85 flex items-center justify-between bg-maarif-900">
+                                <span>Video Profil Madrasah</span>
+                                <i class="fab fa-youtube text-red-400 text-sm"></i>
+                            </figcaption>
+                        </figure>
+                    </div>
+                </div>
+            `;
+
+            return buildMastheadHtml({
+                badge: data.badge || 'Profil Madrasah',
+                heading: data.heading || 'TENTANG KAMI',
+                institution: data.institution || '',
+                metaIcon: 'fas fa-location-dot',
+                metaText: 'Kauman Utara, Jombang',
+                extraHtml: bodyHtml
+            });
+        }
+
+        function buildTestimonialsHtml(data) {
+            if (!data) return '';
             const items = data.items || [];
+
             const cardsHtml = items.map((item, idx) => `
                 <article class="group rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm hover:border-maarif-700/35 hover:shadow-md transition-all flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
                             <div class="flex items-center gap-3.5 min-w-0">
-                                <img src="${item.photo || ''}" alt="${item.name || 'Alumni'}"
-                                     onerror="this.onerror=null;this.src='${item.fallback || 'https://placehold.co/300x300/00722D/ffffff?text=Alumni'}';"
+                                <img src="${item.photo}" alt="${item.name}"
+                                     onerror="this.onerror=null;this.src='${item.fallback}';"
                                      class="w-14 h-14 rounded-2xl object-cover border border-slate-200 shrink-0 group-hover:scale-[1.03] transition-transform duration-300">
                                 <div class="min-w-0">
-                                    <h6 class="font-display font-bold text-slate-900 text-sm sm:text-base truncate">${item.name || ''}</h6>
-                                    <p class="text-xs font-medium text-maarif-700">${item.role || ''}</p>
+                                    <h6 class="font-display font-bold text-slate-900 text-sm sm:text-base truncate">${item.name}</h6>
+                                    <p class="text-xs font-medium text-maarif-700">${item.role}</p>
                                 </div>
                             </div>
                             <span class="font-display font-extrabold text-xs text-slate-400 tracking-wider shrink-0">
                                 ${String(idx + 1).padStart(2, '0')}
                             </span>
                         </div>
-                        <blockquote class="text-slate-600 text-xs sm:text-sm leading-relaxed text-justify">
-                            “${item.quote || ''}”
-                        </blockquote>
+                        <blockquote class="text-slate-600 text-xs sm:text-sm leading-relaxed text-justify">“${item.quote}”</blockquote>
                     </div>
                     <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
                         <span class="inline-flex items-center gap-1.5 font-medium text-maarif-700/80">
@@ -1189,122 +947,41 @@
 
             return `
                 <div class="space-y-6">
-                    <!-- Masthead Testimoni -->
-                    <div class="rounded-3xl border border-slate-200/80 bg-white overflow-hidden shadow-sm">
-                        <div class="relative px-6 sm:px-9 py-7 bg-gradient-to-br from-maarif-900 via-maarif-800 to-slate-900 text-white">
-                            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-                                <div class="space-y-2">
-                                    <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-400">
-                                        <span class="w-5 h-px bg-gold-400/80"></span>
-                                        <span>${data.badge || 'Suara Alumni'}</span>
-                                    </div>
-                                    <h5 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight leading-none">
-                                        ${data.heading || 'PESAN & KESAN ALUMNI'}
-                                    </h5>
-                                    <p class="text-emerald-100/85 text-xs sm:text-sm font-medium tracking-wide">
-                                        ${data.institution || ''}
-                                    </p>
-                                </div>
-                                <div class="inline-flex items-center gap-2 text-xs text-emerald-100/90 border border-white/15 bg-white/5 px-3.5 py-2 rounded-full self-start md:self-auto">
-                                    <i class="fas fa-comments text-gold-400"></i>
-                                    <span>${items.length} Testimoni</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Grid Kartu Testimoni -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        ${cardsHtml}
-                    </div>
+                    ${buildMastheadHtml({
+                        badge: data.badge || 'Suara Alumni',
+                        heading: data.heading || 'PESAN & KESAN ALUMNI',
+                        institution: data.institution || '',
+                        metaIcon: 'fas fa-comments',
+                        metaText: `${items.length} Testimoni`
+                    })}
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">${cardsHtml}</div>
                 </div>
             `;
         }
 
-        /**
-         * Merender tampilan informasi PPDB (gaya editorial magazine & hairline) dari ppdbData.
-         */
         function buildPpdbHtml(data) {
             if (!data) return '';
 
-            const paragraphsHtml = (data.paragraphs || [])
-                .map((text, idx) => {
-                    if (idx === 0) {
-                        const match = text.match(/^(MTs|MA)\s+([\s\S]*)$/);
-                        if (match) {
-                            const [, prefix, rest] = match;
-                            return `
-                                <p class="text-slate-600 text-sm sm:text-[15px] leading-[1.85] text-justify">
-                                    <span class="inline-flex items-center px-2.5 py-0.5 mr-2 rounded-lg bg-maarif-800 text-white font-display font-bold text-xs tracking-wide align-baseline shadow-xs">${prefix}</span>${rest}
-                                </p>
-                            `;
-                        }
-                    }
-                    return `
-                        <p class="text-slate-600 text-sm sm:text-[15px] leading-[1.85] text-justify">
-                            ${text}
-                        </p>
-                    `;
-                })
-                .join('');
-
-            const buildStepsList = (steps = []) => steps
-                .map((step, idx) => `
-                    <li class="flex items-start gap-3.5 py-3 border-b border-slate-100 last:border-b-0">
-                        <span class="font-display font-extrabold text-xs text-maarif-700/75 tracking-wider pt-0.5 shrink-0 w-6">
-                            ${String(idx + 1).padStart(2, '0')}
-                        </span>
-                        <span class="text-slate-700 text-xs sm:text-sm leading-relaxed text-justify">${step}</span>
-                    </li>
-                `)
-                .join('');
-
-            const actionsHtml = (data.actions || [])
-                .map(btn => btn.primary
-                    ? `<a href="${btn.href}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-maarif-700 hover:bg-maarif-800 text-white font-semibold text-sm shadow-md shadow-maarif-700/20 transition-all hover:-translate-y-0.5">
-                            <i class="${btn.icon}"></i> ${btn.label}
-                       </a>`
-                    : `<a href="${btn.href}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-maarif-50 text-maarif-800 border border-maarif-200 font-semibold text-sm shadow-sm transition-all hover:-translate-y-0.5">
-                            <i class="${btn.icon} text-maarif-700"></i> ${btn.label}
-                       </a>`
-                )
-                .join('');
+            const buildStepsList = (steps = []) => steps.map((step, idx) => `
+                <li class="flex items-start gap-3.5 py-3 border-b border-slate-100 last:border-b-0">
+                    <span class="font-display font-extrabold text-xs text-maarif-700/75 tracking-wider pt-0.5 shrink-0 w-6">
+                        ${String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span class="text-slate-700 text-xs sm:text-sm leading-relaxed text-justify">${step}</span>
+                </li>
+            `).join('');
 
             return `
                 <div class="space-y-6">
-                    <!-- Masthead PPDB -->
-                    <div class="rounded-3xl border border-slate-200/80 bg-white overflow-hidden shadow-sm">
-                        <div class="relative px-6 sm:px-9 py-7 bg-gradient-to-br from-maarif-900 via-maarif-800 to-slate-900 text-white">
-                            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-                                <div class="space-y-2">
-                                    <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-400">
-                                        <span class="w-5 h-px bg-gold-400/80"></span>
-                                        <span>${data.badge || 'Tahun Pelajaran 2026/2027'}</span>
-                                    </div>
-                                    <h5 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight leading-none">
-                                        ${data.heading || 'PENERIMAAN PESERTA DIDIK BARU (PPDB)'}
-                                    </h5>
-                                    <p class="text-emerald-100/85 text-xs sm:text-sm font-medium tracking-wide">
-                                        ${data.institution || ''}
-                                    </p>
-                                </div>
-                                ${data.deadline ? `
-                                    <div class="inline-flex items-center gap-2 text-xs text-emerald-100/90 border border-white/15 bg-white/5 px-3.5 py-2 rounded-full self-start md:self-auto">
-                                        <i class="fas fa-calendar-check text-gold-400"></i>
-                                        <span>${data.deadline}</span>
-                                    </div>
-                                ` : ''}
-                            </div>
-                        </div>
-
-                        <div class="p-6 sm:p-9 space-y-4">
-                            ${paragraphsHtml}
-                        </div>
-                    </div>
-
-                    <!-- Alur Offline & Online -->
+                    ${buildMastheadHtml({
+                        badge: data.badge || 'Tahun Ajaran 2027/2028',
+                        heading: data.heading || 'SISTEM PENERIMAAN MURID BARU (SPMB)',
+                        institution: data.institution || '',
+                        metaIcon: 'fas fa-calendar-check',
+                        metaText: data.deadline || 'Dibuka',
+                        extraHtml: `<div class="p-6 sm:p-9 space-y-4">${formatInstitutionParagraphs(data.paragraphs)}</div>`
+                    })}
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-                        <!-- Offline -->
                         <div class="rounded-3xl bg-white border border-slate-200/80 p-6 sm:p-8 shadow-sm">
                             <div class="flex items-baseline justify-between gap-4 pb-4 mb-2 border-b border-slate-200/80">
                                 <div>
@@ -1313,12 +990,8 @@
                                 </div>
                                 <i class="fas fa-school text-maarif-700/70 text-lg"></i>
                             </div>
-                            <ol class="divide-y divide-slate-100">
-                                ${buildStepsList(data.offline?.steps)}
-                            </ol>
+                            <ol class="divide-y divide-slate-100">${buildStepsList(data.offline?.steps)}</ol>
                         </div>
-
-                        <!-- Online -->
                         <div class="rounded-3xl bg-white border border-slate-200/80 p-6 sm:p-8 shadow-sm">
                             <div class="flex items-baseline justify-between gap-4 pb-4 mb-2 border-b border-slate-200/80">
                                 <div>
@@ -1327,51 +1000,36 @@
                                 </div>
                                 <i class="fas fa-globe text-maarif-700/70 text-lg"></i>
                             </div>
-                            <ol class="divide-y divide-slate-100">
-                                ${buildStepsList(data.online?.steps)}
-                            </ol>
+                            <ol class="divide-y divide-slate-100">${buildStepsList(data.online?.steps)}</ol>
                         </div>
                     </div>
-
-                    <!-- Tombol Aksi PPDB -->
-                    ${actionsHtml ? `
-                        <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-                            ${actionsHtml}
-                        </div>
-                    ` : ''}
                 </div>
             `;
         }
 
-        /**
-         * Merender tampilan Portal Aplikasi (gaya editorial magazine & hairline) dari portalAppData.
-         */
         function buildPortalAppHtml(data) {
             if (!data) return '';
-
             const categories = data.categories || [];
-            const totalApps = categories.reduce((sum, cat) => sum + ((cat.apps || []).length), 0);
+            const totalApps = categories.reduce((sum, cat) => sum + (cat.apps || []).length, 0);
 
             const categoriesHtml = categories.map(cat => {
                 const apps = cat.apps || [];
                 const appsHtml = apps.map((app, idx) => `
-                    <a href="${app.href || '#'}" target="_blank" rel="noopener noreferrer"
+                    <a href="${app.href}" target="_blank" rel="noopener noreferrer"
                        class="group rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm hover:border-maarif-700/40 hover:shadow-md transition-all flex flex-col justify-between gap-3">
                         <div>
                             <div class="flex items-start justify-between gap-3 pb-3 mb-3 border-b border-slate-100">
                                 <div class="flex items-center gap-3 min-w-0">
                                     <div class="w-11 h-11 rounded-xl bg-maarif-50 border border-maarif-200/70 text-maarif-700 flex items-center justify-center shrink-0 group-hover:bg-maarif-700 group-hover:text-white group-hover:scale-105 transition-all">
-                                        <i class="${app.icon || 'fas fa-th-large'} text-base"></i>
+                                        <i class="${app.icon} text-base"></i>
                                     </div>
-                                    <h6 class="font-display font-bold text-slate-900 text-sm sm:text-base group-hover:text-maarif-700 transition-colors truncate">${app.name || ''}</h6>
+                                    <h6 class="font-display font-bold text-slate-900 text-sm sm:text-base group-hover:text-maarif-700 transition-colors truncate">${app.name}</h6>
                                 </div>
                                 <span class="font-display font-extrabold text-[11px] text-slate-400 tracking-wider shrink-0">
                                     ${String(idx + 1).padStart(2, '0')}
                                 </span>
                             </div>
-                            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                                ${app.desc || ''}
-                            </p>
+                            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">${app.desc}</p>
                         </div>
                         <div class="pt-2 flex items-center justify-between text-[11px] font-semibold text-maarif-700/85">
                             <span>Buka Aplikasi</span>
@@ -1384,60 +1042,35 @@
                     <div class="rounded-3xl bg-white border border-slate-200/80 p-6 sm:p-8 shadow-sm">
                         <div class="flex items-baseline justify-between gap-4 pb-4 mb-5 border-b border-slate-200/80">
                             <div class="flex items-center gap-2.5">
-                                <i class="${cat.icon || 'fas fa-layer-group'} text-maarif-700 text-sm"></i>
-                                <h6 class="font-display font-extrabold text-lg sm:text-xl text-slate-900">${cat.title || ''}</h6>
+                                <i class="${cat.icon} text-maarif-700 text-sm"></i>
+                                <h6 class="font-display font-extrabold text-lg sm:text-xl text-slate-900">${cat.title}</h6>
                             </div>
-                            <span class="text-xs font-semibold text-slate-400">
-                                ${apps.length} Aplikasi
-                            </span>
+                            <span class="text-xs font-semibold text-slate-400">${apps.length} Aplikasi</span>
                         </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                            ${appsHtml}
-                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${appsHtml}</div>
                     </div>
                 `;
             }).join('');
 
+            const extraHtml = data.description
+                ? `<div class="px-6 sm:px-9 py-4 bg-slate-50/70 border-t border-slate-100"><p class="text-slate-600 text-xs sm:text-sm leading-relaxed">${data.description}</p></div>`
+                : '';
+
             return `
                 <div class="space-y-6">
-                    <!-- Masthead Portal Aplikasi -->
-                    <div class="rounded-3xl border border-slate-200/80 bg-white overflow-hidden shadow-sm">
-                        <div class="relative px-6 sm:px-9 py-7 bg-gradient-to-br from-maarif-900 via-maarif-800 to-slate-900 text-white">
-                            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-                                <div class="space-y-2">
-                                    <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-400">
-                                        <span class="w-5 h-px bg-gold-400/80"></span>
-                                        <span>${data.badge || 'Layanan Digital'}</span>
-                                    </div>
-                                    <h5 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight leading-none">
-                                        ${data.heading || 'PORTAL APLIKASI'}
-                                    </h5>
-                                    <p class="text-emerald-100/85 text-xs sm:text-sm font-medium tracking-wide">
-                                        ${data.institution || ''}
-                                    </p>
-                                </div>
-                                <div class="inline-flex items-center gap-2 text-xs text-emerald-100/90 border border-white/15 bg-white/5 px-3.5 py-2 rounded-full self-start md:self-auto">
-                                    <i class="fas fa-th-large text-gold-400"></i>
-                                    <span>${totalApps} Aplikasi</span>
-                                </div>
-                            </div>
-                        </div>
-                        ${data.description ? `
-                            <div class="px-6 sm:px-9 py-4 bg-slate-50/70 border-t border-slate-100">
-                                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">${data.description}</p>
-                            </div>
-                        ` : ''}
-                    </div>
-
-                    <!-- Kategori & Kartu Aplikasi -->
+                    ${buildMastheadHtml({
+                        badge: data.badge || 'Layanan Digital',
+                        heading: data.heading || 'PORTAL APLIKASI',
+                        institution: data.institution || '',
+                        metaIcon: 'fas fa-th-large',
+                        metaText: `${totalApps} Aplikasi`,
+                        extraHtml
+                    })}
                     ${categoriesHtml}
                 </div>
             `;
         }
 
-        /**
-         * Helper untuk merender item marquee (diulang 2x agar loop mulus).
-         */
         function buildMarqueeHtml(items = []) {
             const singleLoop = items.map(item => {
                 const cls = item.highlight ? 'px-6 font-bold text-maarif-700' : 'px-6';
@@ -1446,9 +1079,6 @@
             return singleLoop + singleLoop;
         }
 
-        /**
-         * Helper untuk merender kartu galeri kegiatan.
-         */
         function buildGalleryHtml(items = []) {
             return items.map(card => `
                 <article class="min-w-[82%] sm:min-w-[46%] lg:min-w-[31%] snap-start bg-slate-50 rounded-2xl overflow-hidden border border-slate-200/70 hover:shadow-lg hover:border-maarif-200 transition-all group">
@@ -1470,9 +1100,6 @@
             `).join('');
         }
 
-        /**
-         * Helper untuk merender tombol tautan (brosur, PDF, formulir online).
-         */
         function buildActionLinksHtml(links = [], styleClass) {
             return links.map(link => `
                 <a href="${link.href}" target="_blank" rel="noopener noreferrer" class="${styleClass}">
@@ -1481,37 +1108,30 @@
             `).join('');
         }
 
-        /**
-         * Helper untuk memperbarui tampilan tombol sub-tab di banner MTs / MA.
-         * @param {string} tabName - 'mts' | 'ma'
-         * @param {string|null} activeSubTabId - id sub-tab aktif atau null untuk default
-         */
         function updateSubTabButtons(tabName, activeSubTabId = null) {
             const section = document.getElementById('tab-' + tabName);
             if (!section) return;
-            const buttons = section.querySelectorAll('[data-subtab]');
-            buttons.forEach(btn => {
+            section.querySelectorAll('[data-subtab]').forEach(btn => {
                 const isActive = btn.dataset.subtab === activeSubTabId;
-                if (isActive) {
-                    btn.className = 'shrink-0 whitespace-nowrap leading-none px-2.5 sm:px-3.5 py-2 rounded-lg bg-white text-maarif-800 font-bold text-[11px] sm:text-xs shadow-md transition-all duration-200 inline-flex items-center justify-center gap-1.5 border border-white';
-                } else {
-                    btn.className = 'shrink-0 whitespace-nowrap leading-none px-2.5 sm:px-3.5 py-2 rounded-lg bg-white/15 hover:bg-white/25 text-white border border-white/30 backdrop-blur-sm font-semibold text-[11px] sm:text-xs shadow-sm transition-all duration-200 inline-flex items-center justify-center gap-1.5';
-                }
+                btn.className = isActive
+                    ? 'shrink-0 whitespace-nowrap leading-none px-2.5 sm:px-3.5 py-2 rounded-lg bg-white text-maarif-800 font-bold text-[11px] sm:text-xs shadow-md transition-all duration-200 inline-flex items-center justify-center gap-1.5 border border-white'
+                    : 'shrink-0 whitespace-nowrap leading-none px-2.5 sm:px-3.5 py-2 rounded-lg bg-white/15 hover:bg-white/25 text-white border border-white/30 backdrop-blur-sm font-semibold text-[11px] sm:text-xs shadow-sm transition-all duration-200 inline-flex items-center justify-center gap-1.5';
             });
         }
 
-        /**
-         * Mereset tampilan tab MTs / MA ke kondisi default (info PPDB, peta, visi, formulir tampil).
-         * @param {string} tabName - 'mts' | 'ma'
-         */
         function resetSubTabView(tabName) {
             const section = document.getElementById('tab-' + tabName);
             if (!section) return;
             const subTabPanel = section.querySelector('[data-field="subTabPanel"]');
+            const aboutSection = section.querySelector('[data-field="aboutSection"]');
             const defaultInfoGrid = section.querySelector('[data-field="defaultInfoGrid"]');
+
             if (subTabPanel) {
                 subTabPanel.classList.add('hidden');
                 subTabPanel.innerHTML = '';
+            }
+            if (aboutSection && aboutSection.innerHTML.trim() !== '') {
+                aboutSection.classList.remove('hidden');
             }
             if (defaultInfoGrid) {
                 defaultInfoGrid.classList.remove('hidden');
@@ -1520,51 +1140,29 @@
             updateSubTabButtons(tabName, null);
         }
 
-        /**
-         * Membuka salah satu dari 4 sub-tab pada tab MTs / MA di bawah teks berjalan.
-         * Konten dibaca langsung dari TAB_CONTENT_CONFIG[tabName].subTabs.
-         * @param {string} tabName - 'mts' | 'ma'
-         * @param {string} subTabId - 'tentang-kami' | 'testimoni' | 'ppdb' | 'portal-app'
-         */
         function selectSubTab(tabName, subTabId) {
             const config = TAB_CONTENT_CONFIG[tabName];
             const section = document.getElementById('tab-' + tabName);
-            if (!config || !section || !Array.isArray(config.subTabs)) return;
-
-            const subTab = config.subTabs.find(item => item.id === subTabId);
-            if (!subTab) return;
+            const subTab = config?.subTabs?.find(item => item.id === subTabId);
+            if (!section || !subTab) return;
 
             const subTabPanel = section.querySelector('[data-field="subTabPanel"]');
+            const aboutSection = section.querySelector('[data-field="aboutSection"]');
             const defaultInfoGrid = section.querySelector('[data-field="defaultInfoGrid"]');
 
-            if (defaultInfoGrid) {
-                defaultInfoGrid.classList.add('hidden');
-            }
+            aboutSection?.classList.add('hidden');
+            defaultInfoGrid?.classList.add('hidden');
 
             if (subTabPanel) {
-                const resolvedContent = subTab.aboutData
-                    ? buildAboutUsHtml(subTab.aboutData)
-                    : subTab.testimonialsData
-                        ? buildTestimonialsHtml(subTab.testimonialsData)
-                        : subTab.ppdbData
-                            ? buildPpdbHtml(subTab.ppdbData)
-                            : subTab.portalAppData
-                                ? buildPortalAppHtml(subTab.portalAppData)
-                                : subTab.content;
+                const bodyContent = subTab.testimonialsData
+                    ? buildTestimonialsHtml(subTab.testimonialsData)
+                    : subTab.ppdbData
+                        ? buildPpdbHtml(subTab.ppdbData)
+                        : subTab.portalAppData
+                            ? buildPortalAppHtml(subTab.portalAppData)
+                            : '';
 
-                const bodyContent = resolvedContent && resolvedContent.trim() !== ''
-                    ? resolvedContent
-                    : `<div class="min-h-[220px] flex flex-col items-center justify-center text-center rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 p-6">
-                            <i class="${subTab.icon} text-3xl text-maarif-700/40 mb-3"></i>
-                            <p class="text-sm font-medium text-slate-500">Konten <strong>${subTab.label}</strong> belum diisi.</p>
-                            <p class="text-xs text-slate-400 mt-1">Isi melalui <code class="px-1.5 py-0.5 rounded bg-slate-200/70 text-slate-600">TAB_CONTENT_CONFIG.${tabName}.subTabs</code></p>
-                       </div>`;
-
-                subTabPanel.innerHTML = `
-                    <div class="text-slate-700 text-sm leading-relaxed">
-                        ${bodyContent}
-                    </div>
-                `;
+                subTabPanel.innerHTML = `<div class="text-slate-700 text-sm leading-relaxed">${bodyContent}</div>`;
                 subTabPanel.classList.remove('hidden');
             }
 
@@ -1573,22 +1171,13 @@
             renderMobileHeaderMenu(tabName, subTabId);
         }
 
-        /**
-         * Menyinkronkan teks footer dengan konfigurasi tab aktif (default: portal).
-         */
         function renderFooter(tabName = 'portal') {
             const config = TAB_CONTENT_CONFIG[tabName] || TAB_CONTENT_CONFIG.portal;
             const footerEl = document.getElementById('footer-text');
             if (!footerEl) return;
-            const prefix = config.footerPrefix ?? SHARED_DATA.footerPrefix;
-            const brandHref = config.footerBrandHref ?? SHARED_DATA.footerBrandHref;
-            const brandText = config.footerBrandText ?? SHARED_DATA.footerBrandText;
-            footerEl.innerHTML = `${prefix} <a href="${brandHref}" onclick="switchTab('portal')" class="font-bold text-maarif-700 hover:underline">${brandText}</a>`;
+            footerEl.innerHTML = `${config.footerPrefix} <a href="${config.footerBrandHref}" onclick="switchTab('portal')" class="font-bold text-maarif-700 hover:underline">${config.footerBrandText}</a>`;
         }
 
-        /**
-         * Merender satu tab secara terpisah dari TAB_CONTENT_CONFIG[tabName].
-         */
         function renderTabSection(tabName) {
             const section = document.getElementById('tab-' + tabName);
             const template = document.getElementById('tab-section-template');
@@ -1596,7 +1185,6 @@
             if (!section || !template || !config) return;
 
             const fragment = template.content.cloneNode(true);
-
             const setText = (field, value) => {
                 const el = fragment.querySelector(`[data-field="${field}"]`);
                 if (el) el.textContent = value;
@@ -1606,7 +1194,6 @@
                 if (el) el.innerHTML = value;
             };
 
-            // Hero
             const coverImg = fragment.querySelector('[data-field="coverImg"]');
             if (coverImg) coverImg.src = config.coverImg;
             setHtml('heroSubtitle', config.heroSubtitle);
@@ -1620,8 +1207,7 @@
             const hasSubTabs = Array.isArray(config.subTabs) && config.subTabs.length > 0;
 
             if (hasSubTabs) {
-                // Sembunyikan 2 tombol default pada banner MTs & MA, tampilkan 4 tombol sub-tab
-                if (ctaContainer) ctaContainer.classList.add('hidden');
+                ctaContainer?.classList.add('hidden');
                 if (subTabsContainer) {
                     subTabsContainer.classList.remove('hidden');
                     subTabsContainer.classList.add('flex');
@@ -1635,22 +1221,20 @@
                     `).join('');
                 }
             } else {
-                const ctaMtsBtn = fragment.querySelector('[data-action="ctaMts"]');
-                if (ctaMtsBtn) ctaMtsBtn.addEventListener('click', () => switchTab(config.ctaMtsTarget));
-                const ctaMaBtn = fragment.querySelector('[data-action="ctaMa"]');
-                if (ctaMaBtn) ctaMaBtn.addEventListener('click', () => switchTab(config.ctaMaTarget));
+                fragment.querySelector('[data-action="ctaMts"]')?.addEventListener('click', () => switchTab(config.ctaMtsTarget));
+                fragment.querySelector('[data-action="ctaMa"]')?.addEventListener('click', () => switchTab(config.ctaMaTarget));
             }
 
-            // Marquee
             setText('marqueeBadgeLabel', config.marqueeBadgeLabel);
             setHtml('marqueeTrack', buildMarqueeHtml(config.marqueeItems));
 
-            // Galeri
-            const gallerySection = fragment.querySelector('[data-field="gallerySection"]');
-            const shouldShowGallery = config.showGallery !== false;
-            if (gallerySection) {
-                gallerySection.classList.toggle('hidden', !shouldShowGallery);
+            const aboutSection = fragment.querySelector('[data-field="aboutSection"]');
+            if (aboutSection && config.aboutData) {
+                aboutSection.innerHTML = buildAboutUsHtml(config.aboutData);
+                aboutSection.classList.remove('hidden');
             }
+
+            fragment.querySelector('[data-field="gallerySection"]')?.classList.toggle('hidden', config.showGallery === false);
             setText('galleryLabel', config.galleryLabel);
             setText('galleryTitle', config.galleryTitle);
             const carousel = fragment.querySelector('[data-field="galleryCarousel"]');
@@ -1658,23 +1242,17 @@
                 carousel.id = 'kegiatan-carousel-' + tabName;
                 carousel.innerHTML = buildGalleryHtml(config.galleryItems);
             }
-            const scrollLeftBtn = fragment.querySelector('[data-action="scrollLeft"]');
-            const scrollRightBtn = fragment.querySelector('[data-action="scrollRight"]');
-            if (scrollLeftBtn) scrollLeftBtn.addEventListener('click', () => scrollGallery(tabName, -1));
-            if (scrollRightBtn) scrollRightBtn.addEventListener('click', () => scrollGallery(tabName, 1));
+            fragment.querySelector('[data-action="scrollLeft"]')?.addEventListener('click', () => scrollGallery(tabName, -1));
+            fragment.querySelector('[data-action="scrollRight"]')?.addEventListener('click', () => scrollGallery(tabName, 1));
 
             const ytLink = fragment.querySelector('[data-field="youtubeLink"]');
             if (ytLink) ytLink.href = config.youtubeUrl;
             setText('youtubeLabel', config.youtubeLabel);
 
-            // PPDB & Brosur
             setText('ppdbTitle', config.ppdbTitle);
             setText('ppdbStatus', config.ppdbStatus);
-            const ppdbFlyerWrapper = fragment.querySelector('[data-field="ppdbFlyerWrapper"]');
-            if (ppdbFlyerWrapper) {
-                const hasBrosur = Array.isArray(config.brosurLinks) && config.brosurLinks.length > 0;
-                ppdbFlyerWrapper.classList.toggle('mb-4', hasBrosur);
-            }
+            const hasBrosur = Array.isArray(config.brosurLinks) && config.brosurLinks.length > 0;
+            fragment.querySelector('[data-field="ppdbFlyerWrapper"]')?.classList.toggle('mb-4', hasBrosur);
             const ppdbFlyer = fragment.querySelector('[data-field="ppdbFlyer"]');
             if (ppdbFlyer) ppdbFlyer.src = config.ppdbFlyer;
             setHtml(
@@ -1685,31 +1263,21 @@
                 )
             );
 
-            // Peta & Kontak
-            const mapContactGrid = fragment.querySelector('[data-field="mapContactGrid"]');
-            if (mapContactGrid) {
-                const isSingleColumnTab = tabName === 'mts' || tabName === 'ma';
-                mapContactGrid.classList.toggle('sm:grid-cols-2', !isSingleColumnTab);
-                mapContactGrid.classList.toggle('items-center', !isSingleColumnTab);
-            }
             const mapEmbed = fragment.querySelector('[data-field="mapEmbed"]');
             const mapFallback = fragment.querySelector('[data-field="mapFallback"]');
             const mapExternalLink = fragment.querySelector('[data-field="mapExternalLink"]');
             setText('mapFallbackText', config.mapFallbackText);
             setText('mapExternalLabel', config.mapExternalLabel);
-            if (mapExternalLink) {
-                mapExternalLink.href = config.mapExternalLink || 'https://maps.google.com/?q=-7.5361886,112.2316604';
-            }
+            if (mapExternalLink) mapExternalLink.href = config.mapExternalLink;
             if (mapEmbed) {
-                mapEmbed.addEventListener('load', () => {
-                    if (mapFallback) mapFallback.classList.add('hidden');
-                });
+                mapEmbed.addEventListener('load', () => mapFallback?.classList.add('hidden'));
                 mapEmbed.addEventListener('error', () => {
                     mapEmbed.classList.add('hidden');
-                    if (mapFallback) mapFallback.classList.remove('hidden');
+                    mapFallback?.classList.remove('hidden');
                 });
                 mapEmbed.src = config.mapEmbed;
             }
+
             setText('addressLabel', config.addressLabel);
             setText('contactAddress', config.contactAddress);
             setText('phoneLabel', config.phoneLabel);
@@ -1721,11 +1289,10 @@
                 emailLink.textContent = config.email;
             }
 
-            // Visi
+            fragment.querySelector('[data-field="visiCard"]')?.classList.toggle('hidden', tabName === 'portal');
             setText('visiTitle', config.visiTitle);
             setText('visiText', config.visiText);
 
-            // PDF & Formulir Online
             setText('pdfSectionTitle', config.pdfSectionTitle);
             setHtml(
                 'pdfGrid',
@@ -1747,9 +1314,6 @@
             section.appendChild(fragment);
         }
 
-        /**
-         * Merender seluruh tab (Portal, MTs, MA), footer, dan menu dropdown HP.
-         */
         function initAllTabs() {
             try {
                 ['portal', 'mts', 'ma'].forEach(renderTabSection);
@@ -1760,23 +1324,12 @@
             }
         }
 
-        /**
-         * Berpindah antar tab halaman (Portal, MTs, MA) tanpa reload.
-         * @param {string} tabName - 'portal' | 'mts' | 'ma'
-         */
         function switchTab(tabName) {
             currentActiveTab = tabName;
 
-            document.querySelectorAll('.tab-content').forEach(section => {
-                section.classList.add('hidden');
-            });
+            document.querySelectorAll('.tab-content').forEach(section => section.classList.add('hidden'));
+            document.getElementById('tab-' + tabName)?.classList.remove('hidden');
 
-            const activeSection = document.getElementById('tab-' + tabName);
-            if (activeSection) {
-                activeSection.classList.remove('hidden');
-            }
-
-            // Pastikan saat tab MTs / MA dibuka, tampilan info PPDB/peta tetap tampil default
             if (tabName === 'mts' || tabName === 'ma') {
                 resetSubTabView(tabName);
             } else {
@@ -1788,50 +1341,34 @@
             toggleMobileHeaderMenu(false);
 
             document.querySelectorAll('.nav-tab-desktop').forEach(btn => {
-                if (btn.dataset.tab === tabName) {
-                    btn.className = 'nav-tab-desktop px-5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center gap-2 bg-maarif-700 text-white shadow-sm';
-                } else {
-                    btn.className = 'nav-tab-desktop px-5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center gap-2 text-slate-600 hover:text-maarif-700 hover:bg-white';
-                }
+                btn.className = btn.dataset.tab === tabName
+                    ? 'nav-tab-desktop px-5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center gap-2 bg-maarif-700 text-white shadow-sm'
+                    : 'nav-tab-desktop px-5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center gap-2 text-slate-600 hover:text-maarif-700 hover:bg-white';
             });
 
             document.querySelectorAll('.nav-tab-mobile').forEach(btn => {
                 const pill = btn.querySelector('.icon-pill');
                 const label = btn.querySelector('span');
-                if (btn.dataset.tab === tabName) {
-                    btn.classList.remove('text-slate-500');
-                    btn.classList.add('text-maarif-700');
-                    pill.classList.add('bg-maarif-700/15');
-                    label.classList.remove('font-semibold');
-                    label.classList.add('font-bold');
-                } else {
-                    btn.classList.remove('text-maarif-700');
-                    btn.classList.add('text-slate-500');
-                    pill.classList.remove('bg-maarif-700/15');
-                    label.classList.remove('font-bold');
-                    label.classList.add('font-semibold');
-                }
+                const isActive = btn.dataset.tab === tabName;
+                btn.classList.toggle('text-maarif-700', isActive);
+                btn.classList.toggle('text-slate-500', !isActive);
+                pill?.classList.toggle('bg-maarif-700/15', isActive);
+                label?.classList.toggle('font-bold', isActive);
+                label?.classList.toggle('font-semibold', !isActive);
             });
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        /**
-         * Menggeser galeri kegiatan secara horizontal pada tab tertentu.
-         * @param {string} tabName - 'portal' | 'mts' | 'ma'
-         * @param {number} direction - -1 untuk kiri, 1 untuk kanan
-         */
         function scrollGallery(tabName, direction) {
             const container = document.getElementById('kegiatan-carousel-' + tabName);
             if (!container) return;
-            const scrollAmount = container.clientWidth * 0.75;
             container.scrollBy({
-                left: direction * scrollAmount,
+                left: direction * container.clientWidth * 0.75,
                 behavior: 'smooth'
             });
         }
 
-        // Tutup menu dropdown header HP jika pengguna mengetuk area di luar header
         document.addEventListener('click', (event) => {
             const header = document.querySelector('header');
             const menu = document.getElementById('mobile-header-menu');
