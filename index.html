@@ -225,7 +225,7 @@
         <div data-field="aboutSection" class="hidden animate-fade-in"></div>
 
         <!-- KEGIATAN-KEGIATAN MADRASAH -->
-        <div data-field="gallerySection" class="bg-white rounded-3xl p-5 sm:p-8 shadow-sm border border-slate-200/80">
+        <div data-field="gallerySection" class="bg-white rounded-3xl p-6 sm:p-9 shadow-sm border border-slate-200/80">
             <div class="flex flex-row items-end justify-between gap-3 sm:gap-4 mb-6">
                 <div class="min-w-0">
                     <span data-field="galleryLabel" class="text-xs font-bold uppercase tracking-widest text-maarif-700"></span>
@@ -256,7 +256,7 @@
         <!-- GRID BAWAH: FLYER SPMB (KIRI) & INFO/PETA/VISI/FORMULIR (KANAN) -->
         <div data-field="defaultInfoGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             <!-- KOLOM KIRI: FLYER & BROSUR SPMB -->
-            <div class="lg:col-span-6 bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200/80 flex flex-col h-full">
+            <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-9 shadow-sm border border-slate-200/80 flex flex-col h-full">
                 <div class="flex items-center justify-between mb-4">
                     <h3 class="font-display font-bold text-lg text-slate-900 flex items-center gap-2">
                         <i class="fas fa-bullhorn text-maarif-700"></i> <span data-field="ppdbTitle"></span>
@@ -273,7 +273,7 @@
 
             <!-- KOLOM KANAN: PETA, KONTAK, VISI, FORMULIR -->
             <div class="lg:col-span-6 flex flex-col h-full">
-                <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-slate-200/80 flex flex-col h-full justify-between space-y-5">
+                <div class="bg-white rounded-3xl p-6 sm:p-9 shadow-sm border border-slate-200/80 flex flex-col h-full justify-between space-y-5">
                     <div data-field="mapContactGrid" class="grid grid-cols-1 gap-5">
                         <!-- Google Maps Embed -->
                         <div class="relative w-full h-56 rounded-2xl overflow-hidden border border-slate-200 shadow-inner bg-slate-100">
@@ -863,6 +863,7 @@
         function buildAboutUsHtml(data) {
             if (!data) return '';
 
+            // 3 kartu ringkasan disusun menjadi 3 baris / 1 kolom di sisi kanan
             const highlightsHtml = (data.highlights || []).map(item => `
                 <div class="rounded-2xl bg-slate-50/80 border border-slate-200/70 px-4 py-3.5 hover:bg-white hover:border-maarif-700/30 transition-all">
                     <div class="flex items-center gap-2.5 text-maarif-800 mb-1">
@@ -874,27 +875,30 @@
             `).join('');
 
             const bodyHtml = `
-                <div class="p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                    <div class="lg:col-span-7 space-y-5">
-                        <div class="space-y-4">${formatInstitutionParagraphs(data.paragraphs)}</div>
-                        ${highlightsHtml ? `<div class="pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-3">${highlightsHtml}</div>` : ''}
+                <div class="p-6 sm:p-9 space-y-6">
+                    <!-- Baris Atas: Teks di kiri, 3 kolom ringkasan menjadi 3 baris / 1 kolom di kanan -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                        <div class="lg:col-span-8 space-y-4">${formatInstitutionParagraphs(data.paragraphs)}</div>
+                        ${highlightsHtml ? `<div class="lg:col-span-4 flex flex-col gap-3">${highlightsHtml}</div>` : ''}
                     </div>
-                    <div class="lg:col-span-5 space-y-4">
+
+                    <!-- Baris Bawah: Gambar profil dan video profil dengan posisi 2 kolom -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 border-slate-100">
                         <figure class="group rounded-2xl overflow-hidden border border-slate-200/80 bg-slate-50">
                             <div class="overflow-hidden">
                                 <img src="${data.profileImg}" alt="${data.institution}"
                                      onerror="this.onerror=null;this.src='${data.profileFallback}';"
-                                     class="w-full h-52 object-cover group-hover:scale-[1.03] transition-transform duration-500">
+                                     class="w-full h-56 sm:h-64 object-cover group-hover:scale-[1.03] transition-transform duration-500">
                             </div>
                             <figcaption class="px-4 py-2.5 text-[11px] font-medium text-slate-500 flex items-center justify-between bg-white">
                                 <span>Dokumentasi Profil</span>
                                 <span class="text-maarif-700 font-semibold">Galeri</span>
                             </figcaption>
                         </figure>
-                        <figure class="rounded-2xl overflow-hidden border border-slate-200/80 bg-slate-950">
+                        <figure class="group rounded-2xl overflow-hidden border border-slate-200/80 bg-slate-50">
                             <iframe src="${data.videoUrl}" title="Profil Video ${data.institution}"
-                                    class="w-full h-52 block" allowfullscreen loading="lazy"></iframe>
-                            <figcaption class="px-4 py-2.5 text-[11px] font-medium text-emerald-100/85 flex items-center justify-between bg-maarif-900">
+                                    class="w-full h-56 sm:h-64 block" allowfullscreen loading="lazy"></iframe>
+							<figcaption class="px-4 py-2.5 text-[11px] font-medium text-slate-500 flex items-center justify-between bg-white">
                                 <span>Video Profil Madrasah</span>
                                 <i class="fab fa-youtube text-red-400 text-sm"></i>
                             </figcaption>
@@ -918,7 +922,7 @@
             const items = data.items || [];
 
             const cardsHtml = items.map((item, idx) => `
-                <article class="group rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm hover:border-maarif-700/35 hover:shadow-md transition-all flex flex-col justify-between">
+                <article class="group rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-9 shadow-sm hover:border-maarif-700/35 hover:shadow-md transition-all flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
                             <div class="flex items-center gap-3.5 min-w-0">
@@ -982,7 +986,7 @@
                         extraHtml: `<div class="p-6 sm:p-9 space-y-4">${formatInstitutionParagraphs(data.paragraphs)}</div>`
                     })}
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-                        <div class="rounded-3xl bg-white border border-slate-200/80 p-6 sm:p-8 shadow-sm">
+                        <div class="rounded-3xl bg-white border border-slate-200/80 p-6 sm:p-9 shadow-sm">
                             <div class="flex items-baseline justify-between gap-4 pb-4 mb-2 border-b border-slate-200/80">
                                 <div>
                                     <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-maarif-700">Jalur 01</span>
@@ -992,7 +996,7 @@
                             </div>
                             <ol class="divide-y divide-slate-100">${buildStepsList(data.offline?.steps)}</ol>
                         </div>
-                        <div class="rounded-3xl bg-white border border-slate-200/80 p-6 sm:p-8 shadow-sm">
+                        <div class="rounded-3xl bg-white border border-slate-200/80 p-6 sm:p-9 shadow-sm">
                             <div class="flex items-baseline justify-between gap-4 pb-4 mb-2 border-b border-slate-200/80">
                                 <div>
                                     <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-maarif-700">Jalur 02</span>
@@ -1039,7 +1043,7 @@
                 `).join('');
 
                 return `
-                    <div class="rounded-3xl bg-white border border-slate-200/80 p-6 sm:p-8 shadow-sm">
+                    <div class="rounded-3xl bg-white border border-slate-200/80 p-6 sm:p-9 shadow-sm">
                         <div class="flex items-baseline justify-between gap-4 pb-4 mb-5 border-b border-slate-200/80">
                             <div class="flex items-center gap-2.5">
                                 <i class="${cat.icon} text-maarif-700 text-sm"></i>
